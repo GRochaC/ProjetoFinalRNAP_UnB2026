@@ -1,0 +1,318 @@
+{
+  "verificacao": "aprovada",
+  "arquivo": "data/retorno_colab/resultados_colab_20261207T205410631592Z.zip",
+  "sha256_zip": "db89ea0d953ebc9feeba45d45f57465db56289e27e1184d046adba13b62d2367",
+  "quantidade_arquivos": 43,
+  "quantidade_execucoes": 6,
+  "ambiente_comum": {
+    "gpu": "Tesla T4",
+    "dispositivo": "cuda",
+    "versoes": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.26.0",
+      "numpy": "2.4.6",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.6.0"
+    },
+    "python": "3.13.16",
+    "cuda": "13.0"
+  },
+  "resultados": [
+    {
+      "semente": 67,
+      "estrategia": "aleatorio",
+      "epoca_escolhida": 11,
+      "epocas_executadas": 15,
+      "macro_f1_validacao": 0.7016700994298183,
+      "macro_f1_validacao_limiar_05": 0.6365108675667682,
+      "metricas_por_criterio": [
+        {
+          "precisao": 0.5898876404494382,
+          "revocacao": 0.9722222222222222,
+          "f1": 0.7342657342657343,
+          "tp": 105,
+          "fp": 73,
+          "fn": 3,
+          "suporte_positivo": 108
+        },
+        {
+          "precisao": 0.783625730994152,
+          "revocacao": 0.9370629370629371,
+          "f1": 0.8535031847133758,
+          "tp": 134,
+          "fp": 37,
+          "fn": 9,
+          "suporte_positivo": 143
+        },
+        {
+          "precisao": 0.4838709677419355,
+          "revocacao": 0.5555555555555556,
+          "f1": 0.5172413793103449,
+          "tp": 15,
+          "fp": 16,
+          "fn": 12,
+          "suporte_positivo": 27
+        }
+      ],
+      "limiares": [
+        0.3,
+        0.4,
+        0.35
+      ],
+      "tempo_registrado_segundos": 380.65880798399996,
+      "checkpoint_sha256_declarado": "099fe20ec9cdec9efe7f52fbcf2e904210c1fa9e84b462de867755e62328dd55"
+    },
+    {
+      "semente": 67,
+      "estrategia": "diversidade",
+      "epoca_escolhida": 8,
+      "epocas_executadas": 12,
+      "macro_f1_validacao": 0.6958468417897224,
+      "macro_f1_validacao_limiar_05": 0.5522155109175758,
+      "metricas_por_criterio": [
+        {
+          "precisao": 0.7592592592592593,
+          "revocacao": 0.7592592592592593,
+          "f1": 0.7592592592592593,
+          "tp": 82,
+          "fp": 26,
+          "fn": 26,
+          "suporte_positivo": 108
+        },
+        {
+          "precisao": 0.76,
+          "revocacao": 0.9300699300699301,
+          "f1": 0.8364779874213837,
+          "tp": 133,
+          "fp": 42,
+          "fn": 10,
+          "suporte_positivo": 143
+        },
+        {
+          "precisao": 0.4411764705882353,
+          "revocacao": 0.5555555555555556,
+          "f1": 0.4918032786885246,
+          "tp": 15,
+          "fp": 19,
+          "fn": 12,
+          "suporte_positivo": 27
+        }
+      ],
+      "limiares": [
+        0.5,
+        0.65,
+        0.2
+      ],
+      "tempo_registrado_segundos": 509.16990378900005,
+      "checkpoint_sha256_declarado": "896d78475fa23a2455e43cf6a46a45d3ce85e02b3906085ddc4e6233ae5f4b73"
+    },
+    {
+      "semente": 42,
+      "estrategia": "aleatorio",
+      "epoca_escolhida": 8,
+      "epocas_executadas": 12,
+      "macro_f1_validacao": 0.6845350460104558,
+      "macro_f1_validacao_limiar_05": 0.5783359080924908,
+      "metricas_por_criterio": [
+        {
+          "precisao": 0.6991869918699187,
+          "revocacao": 0.7962962962962963,
+          "f1": 0.7445887445887446,
+          "tp": 86,
+          "fp": 37,
+          "fn": 22,
+          "suporte_positivo": 108
+        },
+        {
+          "precisao": 0.768361581920904,
+          "revocacao": 0.951048951048951,
+          "f1": 0.85,
+          "tp": 136,
+          "fp": 41,
+          "fn": 7,
+          "suporte_positivo": 143
+        },
+        {
+          "precisao": 0.4117647058823529,
+          "revocacao": 0.5185185185185185,
+          "f1": 0.45901639344262296,
+          "tp": 14,
+          "fp": 20,
+          "fn": 13,
+          "suporte_positivo": 27
+        }
+      ],
+      "limiares": [
+        0.45,
+        0.65,
+        0.3
+      ],
+      "tempo_registrado_segundos": 3197.6042796969996,
+      "checkpoint_sha256_declarado": "3d60df2f9f7dab1b32790d6883ae8340a581200c35010d5c571ea264657d2d79"
+    },
+    {
+      "semente": 42,
+      "estrategia": "diversidade",
+      "epoca_escolhida": 8,
+      "epocas_executadas": 12,
+      "macro_f1_validacao": 0.7083608323129028,
+      "macro_f1_validacao_limiar_05": 0.5562444301965007,
+      "metricas_por_criterio": [
+        {
+          "precisao": 0.6917293233082706,
+          "revocacao": 0.8518518518518519,
+          "f1": 0.7634854771784232,
+          "tp": 92,
+          "fp": 41,
+          "fn": 16,
+          "suporte_positivo": 108
+        },
+        {
+          "precisao": 0.715,
+          "revocacao": 1.0,
+          "f1": 0.8338192419825073,
+          "tp": 143,
+          "fp": 57,
+          "fn": 0,
+          "suporte_positivo": 143
+        },
+        {
+          "precisao": 0.4222222222222222,
+          "revocacao": 0.7037037037037037,
+          "f1": 0.5277777777777778,
+          "tp": 19,
+          "fp": 26,
+          "fn": 8,
+          "suporte_positivo": 27
+        }
+      ],
+      "limiares": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "tempo_registrado_segundos": 5127.442278492999,
+      "checkpoint_sha256_declarado": "46789b13df919449116722de44ae60d0d844c81795824441700175af677d433d"
+    },
+    {
+      "semente": 69,
+      "estrategia": "aleatorio",
+      "epoca_escolhida": 7,
+      "epocas_executadas": 11,
+      "macro_f1_validacao": 0.6799104456109287,
+      "macro_f1_validacao_limiar_05": 0.5031957200237481,
+      "metricas_por_criterio": [
+        {
+          "precisao": 0.54,
+          "revocacao": 1.0,
+          "f1": 0.7012987012987013,
+          "tp": 108,
+          "fp": 92,
+          "fn": 0,
+          "suporte_positivo": 108
+        },
+        {
+          "precisao": 0.7569060773480663,
+          "revocacao": 0.958041958041958,
+          "f1": 0.845679012345679,
+          "tp": 137,
+          "fp": 44,
+          "fn": 6,
+          "suporte_positivo": 143
+        },
+        {
+          "precisao": 0.40476190476190477,
+          "revocacao": 0.6296296296296297,
+          "f1": 0.4927536231884058,
+          "tp": 17,
+          "fp": 25,
+          "fn": 10,
+          "suporte_positivo": 27
+        }
+      ],
+      "limiares": [
+        0.25,
+        0.7,
+        0.15
+      ],
+      "tempo_registrado_segundos": 1283.9121335729997,
+      "checkpoint_sha256_declarado": "f17655abe03f3885270f11eb28784dcad7af2feaf5412caea8248b8006c35def"
+    },
+    {
+      "semente": 69,
+      "estrategia": "diversidade",
+      "epoca_escolhida": 12,
+      "epocas_executadas": 16,
+      "macro_f1_validacao": 0.6853499394334239,
+      "macro_f1_validacao_limiar_05": 0.5964823055732147,
+      "metricas_por_criterio": [
+        {
+          "precisao": 0.7380952380952381,
+          "revocacao": 0.8611111111111112,
+          "f1": 0.7948717948717948,
+          "tp": 93,
+          "fp": 33,
+          "fn": 15,
+          "suporte_positivo": 108
+        },
+        {
+          "precisao": 0.7613636363636364,
+          "revocacao": 0.9370629370629371,
+          "f1": 0.8401253918495298,
+          "tp": 134,
+          "fp": 42,
+          "fn": 9,
+          "suporte_positivo": 143
+        },
+        {
+          "precisao": 0.29411764705882354,
+          "revocacao": 0.7407407407407407,
+          "f1": 0.42105263157894735,
+          "tp": 20,
+          "fp": 48,
+          "fn": 7,
+          "suporte_positivo": 27
+        }
+      ],
+      "limiares": [
+        0.55,
+        0.6,
+        0.1
+      ],
+      "tempo_registrado_segundos": 424.9582712240026,
+      "checkpoint_sha256_declarado": "d4827c6d47117f8acc17844b29716783255f6b3f0dc315e2f6935953fb0be6e6"
+    }
+  ],
+  "resumo_validacao": {
+    "aleatorio": {
+      "media_macro_f1_validacao": 0.6887051970170676,
+      "desvio_padrao_amostral": 0.011463561974488464
+    },
+    "diversidade": {
+      "media_macro_f1_validacao": 0.6965192045120164,
+      "desvio_padrao_amostral": 0.011520171504819748
+    }
+  },
+  "diferencas_pareadas": [
+    {
+      "semente": 67,
+      "delta_f1_validacao": -0.005823257640095836
+    },
+    {
+      "semente": 42,
+      "delta_f1_validacao": 0.023825786302447027
+    },
+    {
+      "semente": 69,
+      "delta_f1_validacao": 0.0054394938224952005
+    }
+  ],
+  "media_delta_f1_validacao": 0.007814007494948797,
+  "checkpoint_fisico_conferido_localmente": false,
+  "teste_avaliado": false,
+  "limitacoes": [
+    "ZIP leve não inclui modelos: hashes dos checkpoints são declarados pelo exportador do Colab",
+    "Validação usada para checkpoint e limiares; não é avaliação final independente",
+    "Tempos incluem operações de salvamento e validação, e variam com I/O do Drive e recuperação local"
+  ]
+}

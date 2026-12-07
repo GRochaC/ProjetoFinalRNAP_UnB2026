@@ -31,8 +31,10 @@ htmlcov/
 *.pth
 *.ckpt
 *.safetensors
+# Arquivos de transferência; preservar os resultados leves em JSON/JSONL.
 resultados_colab_*.zip
 modelos_colab_*.zip
+resultados_teste_*.zip
 
 # Vetores regeneráveis e saídas de geração interrompida.
 # Preservar os JSON/JSONL de auditoria das execuções concluídas.
@@ -50,6 +52,7 @@ modelos_colab_*.zip
 *.synctex.gz
 
 # Arquivos temporários de notebooks, editores e sistema operacional
+*.tmp
 .ipynb_checkpoints/
 /.idea/
 /.vscode/

@@ -335,6 +335,71 @@ BERTimbau completo em GPU, ainda não executado neste ambiente.
 .venv/bin/python -m unittest discover -s tests -p 'test_pacote_colab.py'
 ```
 
+## Avaliação final no teste — etapa 7
+
+A entrada está congelada em `data/avaliacao/preparado_v1/`: 200 serviços,
+título e definição integral e três rótulos na mesma ordem do treinamento.
+O manifesto registra hashes das fontes e da entrada preparada. A preparação
+confere as fichas, os textos da partição original e a ausência de sobreposição
+por ID, URL e texto exato normalizado com candidatos/validação, além dos IDs
+dos conjuntos efetivamente preparados para treinamento. Não exclui páginas
+quase duplicadas. Os rótulos são de IA com adjudicações humanas documentadas.
+
+Para reproduzir os artefatos, use pastas de saída novas se já existirem:
+
+```bash
+.venv/bin/python -m scripts.preparar_teste
+.venv/bin/python -m scripts.empacotar_teste_colab
+```
+
+O segundo comando gera `dist/rnap_teste_colab_v1.zip` e o notebook
+`notebooks/avaliar_teste_colab.ipynb`. Abra esse notebook no Colab após concluir
+os seis treinamentos e conferir localmente o ZIP leve da etapa 6. Envie o
+**pacote de teste**, separado do pacote de treinamento. Ele usa outra pasta em
+`/content/`, lê os checkpoints do Drive em `RNAP_trabalho2/bertimbau_v1/` e salva
+a avaliação em `RNAP_trabalho2/teste_v1/`. Não é necessário baixar os modelos.
+Não execute a avaliação enquanto a célula de treinamento estiver rodando.
+
+O notebook primeiro confere as seis conclusões, hashes dos checkpoints,
+configurações, dados, código, históricos, épocas e limiares. A regra de escolha
+dos limiares é reconferida **somente nas previsões de validação**. Depois, em
+célula separada, aplica os modelos ao teste com o mesmo processamento de blocos,
+sem ajustar qualquer parâmetro. Localmente, com os artefatos completos:
+
+```bash
+.venv/bin/python -m scripts.avaliar_teste --resultados CAMINHO_DOS_TREINOS --conferir
+.venv/bin/python -m scripts.avaliar_teste --resultados CAMINHO_DOS_TREINOS --saida data/avaliacao/resultados_v1 --cpu
+```
+
+`CAMINHO_DOS_TREINOS` deve conter `principal/semente_67/aleatorio/` e as outras
+cinco execuções. Sem `--cpu`, o avaliador exige CUDA. A auditoria não roda
+inferência nem baixa modelos. A avaliação persiste um protocolo antes da
+primeira inferência. Se interrompida, pode ser reexecutada com os mesmos caminhos:
+reutiliza resultados completos conferidos, recusando mudanças de protocolo,
+artefatos ou ambiente.
+
+Cada execução produz `previsoes_teste.jsonl`, com IDs, rótulos, probabilidades e
+predições, e `resultado.json`, com macro-F1, precisão/ revocação/F1 por critério,
+contagens de confusão, limiares, época e tempos. `metricas.csv` reúne as métricas
+das seis execuções; `comparacao.json` apresenta os três deltas pareados
+**diversidade menos aleatório**, médias, desvio padrão amostral e extremos.
+Com apenas três pares, a comparação é descritiva, sem intervalo de confiança
+ou afirmação de significância. O tempo de inferência exclui carregamento e
+tokenização; o de treinamento é o loop registrado, não o tempo total da sessão.
+O custo humano completo de anotação não foi medido.
+
+Ao terminar, baixe `resultados_teste_<data>.zip` pela última célula e coloque em
+`data/retorno_colab/`. O pacote contém resultados e hashes, sem pesos. Nenhuma
+avaliação dos checkpoints reais no teste foi executada localmente nesta preparação.
+
+Verificação local com dados artificiais e um BERT mínimo: seis execuções,
+inferência por serviço com texto de dois blocos, métricas, limiares fixos,
+retomada após interrupção e recusa de artefatos alterados ou incompletos:
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_avaliar_teste.py'
+```
+
 ## Versionamento
 
 O [.gitignore](.gitignore) exclui ambientes virtuais, cache de modelos, credenciais
@@ -374,4 +439,18 @@ Não executam os seis treinamentos completos do experimento.
 - [Relatório de anotação do treinamento](docs/relatorio_anotacao_treinamento.md)
 - [Relatório de anotação da avaliação](docs/relatorio_anotacao_avaliacao.md)
 - [Resumo do artigo](docs/resumo_HTTDE.md)
-- [Fonte LaTeX do relatório](docs/relatorio/IEEE-conference-template-062824.tex)
+- [Relatório principal — fonte LaTeX](docs/relatorios/relatorio.tex)
+- [Relatório principal — PDF](docs/relatorios/relatorio.pdf)
+- [Relatório de auxílio de IA — fonte LaTeX](docs/relatorios/relatorio_ia.tex)
+- [Relatório de auxílio de IA — PDF](docs/relatorios/relatorio_ia.pdf)
+
+Os documentos em `docs/relatorios/` estão em elaboração; o relatório principal
+ainda não inclui resumo, resultados experimentais e conclusão. `IEEEtran.cls` e
+`Logo_UnB.png` são dependências locais e devem acompanhar as fontes no repositório.
+
+Para compilar a partir da raiz do projeto:
+
+```bash
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error docs/relatorios/relatorio.tex
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error docs/relatorios/relatorio_ia.tex
+```

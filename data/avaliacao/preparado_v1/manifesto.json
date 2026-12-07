@@ -1,0 +1,31 @@
+{
+  "versao": 1,
+  "quantidade": 200,
+  "criterios_na_ordem_das_labels": [
+    "termo_tecnico_sem_explicacao",
+    "sigla_sem_apresentacao_previa",
+    "inversao_ordem_direta"
+  ],
+  "formato_texto": "titulo + dois saltos de linha + definicao integral",
+  "fontes_sha256": {
+    "data/particoes/teste.jsonl": "650bbddd46eabca92b4cfb47ed57f0db1a20b217c7dd893f86a5a028bfff8ae3",
+    "data/anotacoes/teste/anotacoes.jsonl": "354547ccdb0d97834731f02c027edb761c9cebcc5ee9d00662a6af161d732604",
+    "data/particoes/candidatos.jsonl": "fdee5e0d07f013c212015e6cfada50cd97f501988d53abbb0e53a20e972ff2f2",
+    "data/particoes/validacao.jsonl": "a10a60e714745b9ca05a1386fca9d7bd700f64c507d6a099c949cf80f9f02254",
+    "data/anotacoes/treinamento/anotacoes.jsonl": "a6a0de3d0fd54f87c96ea7baa1867c79839c01f49dbfd9d64b56daee3c24772d",
+    "data/anotacoes/validacao/anotacoes.jsonl": "bdf12375d112a077d020bfdb77cf9d4fef889ba9f29df20e693a4f677f97ec65",
+    "data/treinamento/preparado_v1/manifesto.json": "3360ac4145d3f750f02f7c5086c42b408373a3aa9ae214b16b854fee3ab60d23"
+  },
+  "manifesto_treinamento_sha256": "3360ac4145d3f750f02f7c5086c42b408373a3aa9ae214b16b854fee3ab60d23",
+  "arquivos": {
+    "teste.jsonl": {
+      "quantidade": 200,
+      "sha256": "94ad750a0bff7d2293f2e4fb6deaad4601a4e1dfe2a240ff7a003cda82e3f8e1"
+    }
+  },
+  "autoria_rotulos": [
+    "agente_ia"
+  ],
+  "teste_avaliado": false,
+  "limitacao": "Rótulos de IA com adjudicações humanas; possível similaridade entre páginas de partições distintas."
+}

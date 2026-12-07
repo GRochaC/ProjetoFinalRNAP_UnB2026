@@ -6,6 +6,21 @@ A ideia aproveitada do artigo *How to Train Data-Efficient LLMs* é a seleção 
 
 Referências locais: [resumo do artigo](resumo_HTTDE.md) e [definição do projeto](definicao.md).
 
+**Situação atual — atualização de 7 de dezembro de 2026:** etapa 6 concluída. O
+ZIP leve com as seis execuções foi recebido em `data/retorno_colab/` e aprovado
+na conferência de integridade, configurações, fontes, históricos, limiares e
+métricas recalculadas. Detalhes no [relatório do retorno](relatorio_retorno_colab.md).
+A próxima etapa é a avaliação no teste (etapa 7), ainda não executada. A sexta execução
+(diversidade, semente 69) sofreu uma falha na renomeação de `ultimo.pt.tmp` para
+`ultimo.pt` no Drive. O script `scripts/recuperar_execucao_colab.py` retomou do
+checkpoint da época 14 no disco local do Colab, executou as épocas 15 e 16 e
+copiou os resultados finais para o Drive com verificação. A saída confirmou
+“Recuperação concluída e conferida no Drive” e código de saída 0.
+Anteriormente, Guilherme informou **2 h 24 min** na diversidade da semente 42;
+esse tempo parcial não representa o tempo final do experimento. A parte 7 do
+notebook corresponde aos treinamentos da **etapa 6 deste pipeline**; a etapa 7 do
+pipeline, de avaliação no teste, ainda está pendente.
+
 ```mermaid
 flowchart TD
     A[Definir critérios e protocolo de anotação] --> B[Coletar e limpar textos governamentais]
@@ -33,7 +48,7 @@ A tarefa terá **três critérios**, em uma classificação multirrótulo: uma m
 | Mesma definição | Sigla sem apresentação prévia: sim/não |
 | Mesma definição | Presença de inversão da ordem direta: sim/não |
 
-Os critérios estão descritos no [manual de anotação](manual_anotacao.md), em uma versão inicial para o piloto, com definições, exemplos positivos, exemplos negativos e regras para casos duvidosos. No terceiro critério, o recorte considera sujeito posposto e complemento verbal antecipado, com as exclusões descritas no manual; voz passiva, sujeito oculto e expressões no início da frase não caracterizam automaticamente o problema.
+Os critérios estão descritos no [manual de anotação](manual_anotacao.md), versão **0.2 congelada em 7 de dezembro de 2026**, com definições, exemplos positivos, exemplos negativos e regras para casos duvidosos. No terceiro critério, o recorte considera sujeito posposto e complemento verbal antecipado, com as exclusões descritas no manual; voz passiva, sujeito oculto e expressões no início da frase não caracterizam automaticamente o problema.
 
 A **unidade de análise** será a definição de um serviço governamental, composta pelo título do serviço e pelo texto integral da seção **“O que é?”**, nessa ordem e com os parágrafos preservados. Esse também será o contexto disponível para avaliar os três critérios: uma explicação ou apresentação no título vale para o restante da entrada; conteúdo de outras seções da página não será considerado.
 
@@ -125,6 +140,10 @@ Treinar um classificador neural multirrótulo, usando um modelo pré-treinado ap
 validação (200) e teste (200) concluídas, conforme os relatórios de anotação. O
 script `scripts/preparar_treinamento.py` montou as seis seleções rotuladas de 50
 serviços e a validação comum em `data/treinamento/preparado_v1/`.
+Os rótulos das três partições foram produzidos por IA, com adjudicações humanas
+documentadas nos [relatórios de treinamento](relatorio_anotacao_treinamento.md) e
+[avaliação](relatorio_anotacao_avaliacao.md). Não constituem anotação humana
+independente nem permitem estimar o custo humano completo de anotação.
 
 **Modelo aceito por Guilherme:** BERTimbau Base
 (`neuralmind/bert-base-portuguese-cased`), revisão
@@ -149,9 +168,37 @@ O checkpoint usa a perda de validação, com parada após quatro épocas sem
 melhora mínima, até 20 épocas. Os limiares são ajustados na validação somente
 após escolher o checkpoint, com regra comum às duas estratégias. Os detalhes
 de arquitetura, hiperparâmetros, retomada e exportação estão no README e nas
-configurações. Os testes locais usam um BERT mínimo aleatório; o BERTimbau completo
-ainda precisa do ensaio em GPU. Não há treinamentos experimentais concluídos
-nem resultados de teste nesta implementação.
+configurações. Os testes locais usam um BERT mínimo aleatório. A execução no
+Colab já alcançou os treinamentos principais, conforme o relato de Guilherme;
+os artefatos leves das seis execuções principais já foram recebidos e conferidos
+localmente. Os checkpoints físicos continuam no Drive e não integram o ZIP leve.
+Ainda não há resultados de teste neste projeto.
+
+**Progresso informado no Colab:** a célula alcançou diversidade, semente 69, sexta
+execução na ordem do notebook. As cinco anteriores retornaram sem erro nessa
+passagem. Os seis marcadores de conclusão e as previsões foram posteriormente
+conferidos no retorno leve; os pesos físicos não foram baixados.
+A última execução foi recuperada e concluída na época 16, conforme o log enviado.
+A época final não implica que esse seja o checkpoint escolhido: a época de
+melhor perda e os limiares precisam ser conferidos nos arquivos exportados.
+A falha observada foi `FileNotFoundError` na renomeação do temporário no Drive;
+o log não estabelece por que esse arquivo deixou de estar disponível. Os
+2 h 24 min parciais anteriores não representam o tempo total do experimento.
+
+**Conferência concluída:** `scripts/verificar_retorno_colab.py` aprovou o ZIP
+`resultados_colab_20261207T205410631592Z.zip`, com 43 arquivos e seis execuções,
+sem faltantes. A comparação com os dados e código locais passou. As escolhas de
+checkpoint, paradas, limiares e métricas foram recalculadas e conferidas. O
+macro-F1 médio ajustado na validação é **0,6887 para aleatório e 0,6965 para
+diversidade**, diferença média de **+0,0078**. Essas métricas são de ajuste na
+validação, não substituem a comparação final no teste. O JSON detalhado está em
+`data/retorno_colab/verificacao_resultados.json`.
+
+**Pendência seguinte:** preparar a avaliação final comum no teste com os seis
+melhores checkpoints preservados no Drive e os limiares já fixados. Não é preciso
+baixar os modelos para analisar o retorno leve; a inferência pode ser feita no
+Colab. Os tempos registrados incluem validação e salvamento, com diferenças de
+I/O e recuperação local; não representam exclusivamente cálculo do treinamento.
 
 Nas duas condições, manter iguais:
 
@@ -165,6 +212,31 @@ Assim, a diferença experimental será o conjunto selecionado.
 **Resultado da etapa:** um avaliador treinado com dados aleatórios e outro com dados selecionados por diversidade.
 
 ## 7. Avaliar no mesmo teste e repetir o experimento
+
+**Preparação implementada em 7 de dezembro de 2026:**
+`scripts/preparar_teste.py` conferiu os 200 serviços anotados, a correspondência
+dos textos com a partição congelada e a ausência de sobreposição por ID, URL e
+texto exato normalizado com candidatos e validação. Também conferiu os IDs das
+entradas preparadas de treino/validação. A entrada e os hashes estão em
+`data/avaliacao/preparado_v1/`; isso não é uma avaliação dos modelos no teste.
+
+`scripts/avaliar_teste.py` audita as seis execuções antes da inferência, reutiliza
+o modelo e o processamento do treinamento e aplica os limiares salvos, sem
+ajuste no teste. Exporta previsões por ID, métricas por execução/critério e
+diferenças pareadas por semente, com média e desvio padrão amostral. Com três
+pares, a análise é descritiva, sem intervalo de confiança. O notebook separado
+`notebooks/avaliar_teste_colab.ipynb` e o pacote gerado por
+`scripts/empacotar_teste_colab.py` permitem usar os checkpoints diretamente no
+Drive, depois de encerrar e conferir a etapa 6. O fluxo foi verificado com
+dados artificiais e um BERT mínimo; os checkpoints reais ainda não estão
+disponíveis localmente e a inferência final continua pendente.
+
+**Pendente:** executar a inferência dos seis melhores checkpoints no mesmo teste
+de 200 serviços, usando os limiares já escolhidos na validação. Não reajustar
+limiares, hiperparâmetros ou checkpoints com base nos resultados do teste. As três
+repetições já estão previstas nas seis execuções da etapa 6; não é necessário
+refazer a seleção para cumprir essas repetições. Depois, reunir previsões por ID,
+métricas por execução e diferenças pareadas por semente para a comparação abaixo.
 
 Usar **macro-F1 entre os critérios** como métrica principal e apresentar também precisão, revocação e F1 de cada critério. Isso permite verificar se o ganho está concentrado em apenas um tipo de problema.
 
