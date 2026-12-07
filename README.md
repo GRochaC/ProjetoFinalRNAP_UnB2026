@@ -2,70 +2,82 @@
 
 Projeto de comparação entre seleção aleatória e seleção por diversidade semântica para treinar um avaliador de textos de serviços governamentais, com o mesmo orçamento de anotação.
 
+## Estado atual
+
+- Corpus com 5.339 serviços: 4.939 candidatos, 200 exemplos de validação e 200 de teste.
+- Seleções concluídas: 50 exemplos por estratégia para cada semente (67, 42 e 69), com 241 serviços únicos na união.
+- Anotações, conjuntos de treinamento e auditoria de tokenização disponíveis.
+- Notebook e scripts preparados para um ensaio em GPU e seis treinamentos no Colab. Os resultados dessas execuções ainda não estão disponíveis neste projeto.
+- A avaliação final no teste permanece como etapa posterior; o notebook atual usa apenas treino e validação.
+
+Os três critérios são termo técnico sem explicação, sigla sem apresentação prévia e inversão da ordem direta, conforme o [manual de anotação 0.2](docs/manual_anotacao.md). Os rótulos foram produzidos por IA, com adjudicações humanas documentadas; não constituem uma avaliação humana independente.
+
 ## Organização
 
 ```text
 trabalho_2/
+├── configs/                  # Modelo e hiperparâmetros de treinamento
 ├── data/
-│   ├── brutos/
-│   │   └── servicos.jsonl
-│   ├── processados/
-│   │   ├── servicos_sem_duplicatas.jsonl
-│   │   └── analise.jsonl
-│   ├── anotacoes/
-│   │   └── piloto/            # Amostra, fichas e metadados do sorteio
-│   └── particoes/
-│       ├── candidatos.jsonl
-│       ├── validacao.jsonl
-│       ├── teste.jsonl
-│       └── divisao.json
-├── docs/                     # Definição, pipeline, manual, relatório e artigos
-├── scripts/
-│   ├── config.py
-│   ├── scrapper.py
-│   ├── analise_exploratoria.py
-│   ├── separar_corpus.py
-│   └── preparar_piloto.py
-├── tests/
+│   ├── brutos/               # Coleta original
+│   ├── processados/          # Corpus deduplicado e estatísticas
+│   ├── particoes/            # Candidatos, validação, teste e divisão
+│   ├── anotacoes/            # Piloto, revisões, treino, validação e teste
+│   ├── embeddings/           # Auditorias e vetores locais
+│   ├── selecoes/             # Subconjuntos aleatórios e por diversidade
+│   └── treinamento/          # Dados preparados e auditoria BERTimbau
+├── docs/                     # Manuais, relatórios, artigos e relatório LaTeX
+├── notebooks/                # Notebook de treinamento no Colab
+├── prompts/                  # Instruções para anotação assistida
+├── scripts/                  # Coleta, seleção, verificações e treinamento
+├── tests/                    # Testes automatizados
+├── .gitignore
 ├── requirements.txt
+├── requirements-colab.txt
 └── README.md
 ```
 
-- `data/brutos/`: registros originais da coleta, preservados como fonte.
-- `data/processados/`: corpus deduplicado e estatísticas por órgão.
-- `data/particoes/`: divisão fixa do corpus e seus metadados.
-- `data/anotacoes/piloto/`: amostra de candidatos e fichas para o piloto.
-- `scripts/`: código de coleta e preparação; configurações em `scripts/config.py`.
-- `docs/`: documentação do projeto e referências.
-- `tests/`: testes dos scripts.
+As configurações de coleta ficam em `scripts/config.py`; as do modelo e do treinamento, em `configs/`. Os logs de futuras coletas são salvos em `logs/scrapper.log`, com criação automática da pasta.
 
-Os logs de futuras coletas são salvos em `logs/scrapper.log`; a pasta é criada automaticamente na execução. Os caminhos relativos configurados nos scripts partem da raiz do projeto, independentemente do diretório de execução.
+Em `scripts/config.py`, caminhos relativos partem da raiz do projeto. Executar os comandos abaixo a partir dessa raiz; argumentos relativos de linha de comando podem depender do diretório atual.
 
-## Execução
+## Ambiente local
 
-Na raiz do projeto, com o ambiente virtual e as dependências instaladas:
+Para recriar o ambiente de CPU, usar Python 3.12, como no ambiente atual:
 
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt -r requirements-colab.txt
+```
+
+`requirements.txt` contém as dependências de coleta e seleção; `requirements-colab.txt` fixa a versão de Transformers usada no treinamento. No Colab, seguir o notebook, que preserva o PyTorch com CUDA do ambiente.
+
+## Coleta e preparação do corpus
+
+As etapas abaixo já foram realizadas. Para uma nova coleta, revisar primeiro `scripts/config.py`:
+
+```bash
 python -m scripts.scrapper
 python -m scripts.analise_exploratoria
 python -m scripts.separar_corpus
-python -m scripts.preparar_piloto
 ```
 
 As etapas são executadas separadamente. A coleta recusa sobrescrever uma saída com conteúdo. A análise atualiza os arquivos processados. A separação recusa sobrescrever `data/particoes/`, pois a divisão já realizada deve permanecer fixa.
 
-Os dados e as partições atuais já estão disponíveis; não é necessário repetir essas etapas para consultá-los.
+O corpus e as partições existentes são mantidos no repositório; não é necessário repetir essas etapas para usá-los.
 
 ## Piloto de anotação
 
-O piloto sorteia 20 exemplos sem reposição da partição de candidatos, com semente 42 e ordenação prévia por ID. Ele não altera as partições e recusa sobrescrever sua pasta de saída. Os parâmetros e caminhos ficam em `scripts/preparar_piloto.py`, seguindo o padrão do script de separação.
+O piloto original reuniu 20 exemplos da partição de candidatos, com semente 42 e ordenação prévia por ID. Os arquivos dessa rodada estão em `data/anotacoes/piloto/`; as decisões estão no [relatório do piloto](docs/relatorio_piloto.md).
+
+Na configuração atual, `scripts/preparar_piloto.py` sorteia **cinco exemplos da amostra do piloto** para `data/anotacoes/revisao_humana_pos/`, usando o manual 0.2. Executá-lo não recria o piloto original. O script preserva as partições e recusa sobrescrever a saída existente. A revisão posterior já está documentada no [relatório correspondente](docs/relatorio_revisao_humana_pos.md).
 
 Em `data/anotacoes/piloto/`:
 
 - `amostra.jsonl` preserva os registros de origem completos, incluindo URL, órgão e data da coleta.
 - `sorteio.json` registra a semente, o método, os IDs e o hash SHA-256 do arquivo de candidatos.
-- `anotacoes.jsonl` contém uma ficha em branco por exemplo, na ordem do sorteio.
+- `anotacoes.jsonl` contém as fichas da rodada, já preenchidas; o preparador gera fichas em branco para uma nova amostra.
 
 Para anotar, editar as fichas seguindo o [manual de anotação](docs/manual_anotacao.md). Ler `titulo` e depois `definicao`, preservando os parágrafos. Preencher os três rótulos com `0` ou `1`, as evidências e justificativas de cada positivo, dúvidas, identificação do anotador e tempo observado em segundos. Para inversão, incluir também `ordem_direta` na evidência. Os campos começam em `null`; isso significa que ainda não foram preenchidos, não um rótulo negativo.
 
@@ -73,24 +85,20 @@ Trocar `status` de `nao_iniciada` para `concluida` ao terminar ou para `pendente
 
 Após a rodada, examinar positivos e negativos por critério, dúvidas e tempos, revisar o manual e reavaliar os exemplos afetados. Com um único anotador, revisar uma parcela em outro momento e registrar essa limitação antes de congelar o protocolo. Os exemplos do piloto continuam identificados como candidatos; não devem ser transferidos para o teste final.
 
-Para executar os testes:
+Para conferir as anotações atuais de treinamento e avaliação:
 
 ```bash
-python -m unittest discover -s tests -v
+python -m scripts.verificar_anotacoes_treinamento
+python -m scripts.verificar_anotacoes_avaliacao
 ```
+
+Esses verificadores conferem a integridade das fichas; não executam a avaliação do classificador no teste.
 
 ## Embeddings para a seleção (etapa 5)
 
 O modelo fixado é `intfloat/multilingual-e5-small`, revisão
 `614241f622f53c4eeff9890bdc4f31cfecc418b3`. As sementes de seleção são 67, 42 e 69,
 com orçamento de 50 exemplos por estratégia em cada repetição.
-
-Para usar CPU, instale primeiro o PyTorch correspondente e depois as dependências:
-
-```bash
-python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements.txt
-```
 
 Para auditar os comprimentos, sem gerar vetores:
 
@@ -131,10 +139,11 @@ ID, título e definição, sem indicar a estratégia, em ordem embaralhada com s
 42. Os metadados registram as sobreposições, versões, hashes e tempos de seleção.
 O tempo de geração de embeddings é registrado separadamente.
 
-A execução atual já está concluída: 4.939 vetores de 384 dimensões, seis seleções
+A execução local foi concluída: 4.939 vetores de 384 dimensões, seis seleções
 de 50 exemplos e uma união de 241 serviços únicos para a etapa de anotação.
+Os vetores binários são ignorados pelo Git; as seleções e os metadados são mantidos.
 
-Os arquivos existentes não são sobrescritos. Para reproduzir em pastas novas:
+Os arquivos existentes não são sobrescritos. Após clonar o repositório, gerar os vetores em uma pasta nova, pois a pasta versionada já contém metadados da execução original:
 
 ```bash
 python -m scripts.gerar_embeddings --gerar --saida /tmp/rnap-embeddings
@@ -145,7 +154,7 @@ Com o modelo já em cache, é possível executar sem rede usando `HF_HUB_OFFLINE
 Após uma interrupção, `embeddings_gerados: false` indica saída incompleta, que não
 deve alimentar a seleção. Preserve essa pasta e use uma nova saída para reiniciar.
 
-## Preparação dos treinamentos — incremento 1
+## Preparação dos treinamentos
 
 Com as anotações concluídas, execute:
 
@@ -166,19 +175,18 @@ As anotações do teste não são lidas nem exportadas; somente os IDs da parti�
 de teste são usados para verificar sobreposição. As verificações de origem e
 de evidências continuam disponíveis nos verificadores de anotação.
 
-Nenhum treinamento é executado neste incremento. Modelo, tokenizer, tratamento
-de textos longos, hiperparâmetros e sementes de treinamento serão definidos no
-próximo. As sementes registradas nas seleções são sementes de seleção.
-Os rótulos são de IA, com as adjudicações documentadas nos relatórios.
+O preparador não executa treinamento. Modelo, tratamento de textos longos e
+hiperparâmetros estão definidos nas configurações e nas seções seguintes.
+As sementes registradas nas seleções são sementes de seleção.
 
 Saídas existentes são protegidas; use `--saida /tmp/rnap-treino` para reproduzir
-em outra pasta. Verificação deste incremento:
+em outra pasta. Verificação da preparação:
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_preparar_treinamento.py'
 ```
 
-## BERTimbau e auditoria de entrada — incremento 2
+## BERTimbau e auditoria de entrada
 
 O modelo aceito é `neuralmind/bert-base-portuguese-cased`, revisão
 `94d69c95f98f7d5b2a8700c420230ae10def0baa`. A configuração está em
@@ -189,9 +197,9 @@ anteriormente pelo E5 na seleção. O tokenizer preserva maiúsculas/minúsculas
 .venv/bin/python -m scripts.auditar_tokenizacao --offline
 ```
 
-O comando acima reutiliza o tokenizer e a configuração já baixados no cache
-local. Em outra máquina, remova `--offline` para baixá-los. Não baixa os pesos.
-Use `--saida /tmp/rnap-auditoria` se a saída padrão já existir.
+O comando acima exige o tokenizer e a configuração já baixados no cache
+local, que não é versionado. Em outra máquina, remova `--offline` para baixá-los.
+Não baixa os pesos. Use `--saida /tmp/rnap-auditoria` se a saída padrão já existir.
 
 A auditoria em `data/treinamento/auditoria_bertimbau_v1/` registra comprimentos
 por serviço e hashes das entradas preparadas. Cinco dos 200 serviços de validação
@@ -207,23 +215,23 @@ Os serviços longos desta auditoria precisam de dois blocos cada. O maior servi�
 tem 787 tokens, incluindo os dois especiais antes da divisão. Os blocos contêm
 até 510 tokens de conteúdo, com `[CLS]` e `[SEP]` em cada bloco. Não há descarte
 nem sobreposição; o título aparece somente no início. `dividir_tokens`, em
-`scripts/auditar_tokenizacao.py`, será reutilizado no treinamento.
+`scripts/auditar_tokenizacao.py`, é reutilizado no treinamento.
 
-Na arquitetura definida, o encoder produzirá uma representação `[CLS]` por bloco;
-a média ponderada pelos tokens de conteúdo produzirá uma representação por
-serviço. Dropout e uma camada linear produzirão três logits. A perda será
+Na arquitetura implementada, o encoder produz uma representação `[CLS]` por bloco;
+a média ponderada pelos tokens de conteúdo produz uma representação por
+serviço. Dropout e uma camada linear produzem três logits. A perda é
 calculada por serviço, sem propagar seu rótulo como se cada bloco fosse um
 exemplo independente. A divisão pode separar uma construção sintática ou uma
 sigla de sua apresentação e não permite atenção entre blocos; a agregação é uma
-aproximação, comum às duas estratégias. Nenhum modelo foi treinado neste incremento.
+aproximação, comum às duas estratégias.
 
-### Execução planejada no Google Colab
+### Execução no Google Colab
 
-O próximo incremento será um notebook de treinamento com GPU, primeiro com um
-ensaio curto para verificar memória, tempo e salvamento. Os seis ajustes partirão
-do mesmo checkpoint original e usarão a mesma configuração. As sementes de
-treinamento, hiperparâmetros, seleção de checkpoint e limiares serão registrados
-antes das execuções principais. O teste continuará reservado à avaliação final.
+O notebook disponível executa primeiro um ensaio curto para verificar memória,
+tempo e salvamento; depois, seis ajustes a partir do mesmo checkpoint original,
+com a mesma configuração. As sementes, hiperparâmetros, seleção de checkpoint e
+limiares estão fixados em `configs/treinamento_colab_v1.json`. O teste permanece
+reservado à avaliação final.
 
 No Colab, selecione um ambiente com GPU em **Ambiente de execução → Alterar tipo
 de ambiente de execução** e confirme a disponibilidade com
@@ -231,30 +239,34 @@ de ambiente de execução** e confirme a disponibilidade com
 virtual é temporário; checkpoints e resultados deverão ser persistidos no Drive
 ou baixados. Consulte a [FAQ oficial do Colab](https://research.google.com/colaboratory/faq.html).
 
-Verificações locais deste incremento:
+Verificação da auditoria:
 
 ```bash
 python3 -m unittest discover -s tests -p 'test_auditar_tokenizacao.py'
 ```
 
-## Notebook e treinamento no Colab — incremento 3
+## Notebook e treinamento no Colab
 
 Abra `notebooks/treinar_colab.ipynb` no Google Colab usando **Arquivo → Fazer upload
-de notebook**. Ele substitui a necessidade de preencher manualmente o notebook
-vazio. Depois selecione uma GPU e siga as células na ordem.
+de notebook**. Selecione uma GPU e siga as células na ordem.
 
-O pacote de entrada pronto está em `dist/rnap_colab_v1.zip`; envie esse arquivo
-quando a célula de upload pedir. Ele contém apenas código necessário,
+O pacote de entrada é `dist/rnap_colab_v1.zip`; envie esse arquivo
+quando a célula de upload pedir. A pasta `dist/` é ignorada pelo Git, portanto
+gere o pacote localmente após clonar o repositório. Ele contém apenas código necessário,
 configurações, os seis treinos e a validação comum. Não inclui cache, credenciais,
 anotações históricas ou dados de teste. O notebook valida os hashes do pacote.
 Os pesos do BERTimbau são baixados no Colab, na revisão fixada.
 
-Para gerar novamente os artefatos após uma alteração deliberada:
+Para gerar o pacote de entrada em uma cópia recém-clonada:
 
 ```bash
-python3 -m scripts.criar_notebook_colab
-python3 -m scripts.empacotar_colab --saida /tmp/rnap_colab_novo.zip
+python -m scripts.empacotar_colab
 ```
+
+O empacotador recusa sobrescrever uma saída existente. Para criar outra versão,
+use `--saida /tmp/rnap_colab_v1.zip`. Se alterar deliberadamente o gerador do
+notebook, atualize também o notebook versionado com
+`python -m scripts.criar_notebook_colab`.
 
 ### Regras fixadas para as seis execuções
 
@@ -306,7 +318,7 @@ alterada. Se o ensaio falhar, traga o erro antes das execuções principais.
 
 A célula 8 baixa `resultados_colab_<data>.zip`, leve e suficiente para analisarmos
 curvas, limiares e previsões de validação. Salve-o localmente em
-`data/retorno_colab/` e informe o caminho no chat. A célula 9 gera opcionalmente
+`data/retorno_colab/` para análise posterior. A célula 9 gera opcionalmente
 `modelos_colab_<data>.zip`, que inclui os seis melhores checkpoints. Preserve
 os checkpoints no Drive para a inferência posterior no teste. Nenhum resultado
 de teste é calculado neste notebook.
@@ -323,10 +335,43 @@ BERTimbau completo em GPU, ainda não executado neste ambiente.
 .venv/bin/python -m unittest discover -s tests -p 'test_pacote_colab.py'
 ```
 
+## Versionamento
+
+O [.gitignore](.gitignore) exclui ambientes virtuais, cache de modelos, credenciais
+locais, logs, checkpoints, pacotes gerados, vetores binários, execuções interrompidas
+de embeddings e arquivos auxiliares do LaTeX.
+
+São mantidos o corpus, as partições, as anotações e seus históricos, as seleções,
+os conjuntos preparados, as configurações, os metadados de auditoria, os notebooks,
+o código e a documentação. Fontes, imagens e PDFs do relatório também são mantidos.
+O clone não inclui pesos de modelos, arquivos `.npy` nem o pacote em `dist/`.
+
+Os ZIPs `resultados_colab_*.zip` e `modelos_colab_*.zip` são ignorados. Para
+versionar resultados leves, extrair os JSON/JSONL relevantes em
+`data/retorno_colab/`, preservando os metadados de execução. Checkpoints continuam
+fora do Git e devem permanecer no Drive ou em armazenamento próprio.
+
+## Testes
+
+Com o ambiente local ativado:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Os testes usam dados temporários e, quando necessário, modelos pequenos de teste.
+Não executam os seis treinamentos completos do experimento.
+
 ## Documentação
 
 - [Definição do projeto](docs/definicao.md)
 - [Pipeline](docs/pipeline.md)
-- [Manual de anotação](docs/manual_anotacao.md)
+- [Manual de anotação atual](docs/manual_anotacao.md)
 - [Relatório de extração e análise exploratória](docs/relatorio_extracao.md)
+- [Relatório do piloto](docs/relatorio_piloto.md)
+- [Relatório da revisão humana](docs/relatorio_revisao_humana.md)
+- [Relatório da revisão humana posterior](docs/relatorio_revisao_humana_pos.md)
+- [Relatório de anotação do treinamento](docs/relatorio_anotacao_treinamento.md)
+- [Relatório de anotação da avaliação](docs/relatorio_anotacao_avaliacao.md)
 - [Resumo do artigo](docs/resumo_HTTDE.md)
+- [Fonte LaTeX do relatório](docs/relatorio/IEEE-conference-template-062824.tex)
