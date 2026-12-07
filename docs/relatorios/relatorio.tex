@@ -1,0 +1,194 @@
+\documentclass[conference]{IEEEtran}
+% Modelo IEEE conferência, versão de 27/06/2024.
+
+\usepackage[authoryear,round]{natbib}
+\setcitestyle{aysep={,},citesep={;}}
+\renewcommand{\bibsection}{\section*{Referências}}
+\setlength{\bibhang}{0pt}
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0.4\baselineskip}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage[hyphens]{url}
+\begin{document}
+
+\title{Seleção de Dados por Diversidade Semântica para Avaliação de Linguagem Simples em Serviços Governamentais}
+
+\author{\IEEEauthorblockN{Guilherme da Rocha Cunha}
+\IEEEauthorblockA{\textit{Departamento de Ciência da Computação (CIC)} \\
+\textit{Universidade de Brasília}\\
+Brasília, Brasil \\
+221030007@aluno.unb.br}
+}
+
+\maketitle
+
+% Resumo: redigir após a conclusão e análise dos experimentos.
+
+\begin{IEEEkeywords}
+linguagem simples, serviços governamentais, seleção de dados, diversidade semântica, classificação multirrótulo, processamento de linguagem natural.
+\end{IEEEkeywords}
+
+\section{Introdução}
+A clareza das informações sobre serviços governamentais é importante para que os cidadãos compreendam a finalidade de um serviço e identifiquem se ele atende às suas necessidades. Termos especializados sem explicação, siglas não apresentadas e construções sintáticas que dificultam a leitura podem criar obstáculos nesse processo. No Brasil, a Lei nº~15.263/2025 instituiu a Política Nacional de Linguagem Simples e estabeleceu técnicas para a comunicação da administração pública com a população, entre elas explicar termos técnicos, apresentar o nome completo antes das siglas e redigir frases em ordem direta \citep{brasil2025}. Essas orientações motivam o desenvolvimento de ferramentas que apoiem a identificação de problemas na redação de textos governamentais.
+
+Neste trabalho, a avaliação é delimitada a três características observáveis em definições de serviços: termo técnico sem explicação, sigla sem apresentação prévia e presença de inversão da ordem direta, conforme um protocolo de anotação. Cada entrada reúne o título do serviço e o texto integral da seção ``O que é?''. Como mais de uma característica pode ocorrer na mesma entrada, a tarefa é formulada como classificação multirrótulo, com uma decisão binária por critério. Esse recorte permite investigar aspectos específicos da redação, sem constituir uma avaliação completa da compreensão pelo público ou da conformidade do texto com a legislação.
+
+O desenvolvimento de um classificador supervisionado para essa tarefa exige exemplos rotulados segundo regras consistentes. Quando a quantidade de exemplos que pode ser anotada é limitada, a escolha dos textos de treinamento passa a integrar o problema de pesquisa. Este trabalho investiga a hipótese de que a seleção por diversidade semântica melhore a identificação dos problemas linguísticos em relação à seleção aleatória, utilizando o mesmo número de exemplos de treinamento.
+
+A motivação para investigar a seleção de dados também se apoia em \textit{How to train data-efficient LLMs}, apresentado na ICLR~2026. \citet{sachdeva2026} comparam estratégias orientadas à qualidade e à cobertura dos dados no pré-treinamento de modelos de linguagem. Este projeto investiga a ideia de cobertura em outro cenário: o treinamento supervisionado de um avaliador de linguagem simples em português. Para isso, utiliza agrupamento de representações semânticas e seleção de um representante por grupo, adaptando o princípio de diversidade à tarefa proposta, sem reproduzir o amostrador DENSITY do artigo.
+
+A pergunta de pesquisa é: \textit{sob um orçamento fixo de exemplos para anotação, selecionar dados por diversidade semântica melhora a identificação de problemas de linguagem simples em comparação com a seleção aleatória?} O objetivo é comparar as duas estratégias mantendo iguais o modelo neural, a quantidade de exemplos de treinamento e os procedimentos de ajuste e avaliação. O protocolo prevê 50 exemplos por estratégia em cada uma de três repetições, com conjuntos comuns de validação e teste. A comparação utiliza como métrica principal a média do F1 entre os três critérios (macro-F1), acompanhada das métricas por critério e da variação entre repetições. O orçamento é definido em número de exemplos, sem pressupor igualdade de tempo ou esforço de anotação.
+
+A contribuição pretendida é uma avaliação controlada da utilidade da diversidade semântica para selecionar dados nessa aplicação, apoiada em um corpus de definições de serviços governamentais e em um protocolo explícito de anotação. A análise busca verificar se uma seleção voltada à cobertura favorece o desempenho do avaliador e em quais critérios eventuais diferenças se concentram, sem pressupor superioridade em relação à amostragem aleatória.
+
+\section{Trabalhos relacionados}
+\label{sec:trabalhos-relacionados}
+
+\subsection{Acessibilidade e avaliação de textos em português}
+A avaliação automática da complexidade textual em português possui antecedentes em iniciativas voltadas à inclusão digital. \citet{aluisio2010} apresentam o PorSimples, projeto que reúne recursos e ferramentas de adaptação textual para leitores com diferentes níveis de letramento. O trabalho distingue simplificação, que procura reduzir a complexidade lexical ou sintática preservando o conteúdo, e elaboração, que acrescenta explicações e torna relações mais explícitas. Essa distinção é relevante para o presente recorte: tornar um termo técnico compreensível pode exigir uma explicação, enquanto tratar uma inversão da ordem direta envolve a estrutura sintática. O projeto aqui desenvolvido se concentra na identificação dessas características, sem gerar versões reescritas dos textos.
+
+\citet{scarton2010} descrevem a adaptação de métricas do Coh-Metrix para o português brasileiro, denominada Coh-Metrix-Port. As aplicações incluem a comparação de textos jornalísticos com versões destinadas a crianças e a construção de classificadores de textos para públicos distintos. Esse trabalho fundamenta o uso de informações linguísticas para avaliar aspectos da complexidade textual. Neste artigo, a tarefa é identificar três características independentes em definições de serviços governamentais, em vez de atribuir uma classe geral de dificuldade. Portanto, seus rótulos não equivalem a níveis de letramento nem medem diretamente a compreensão dos leitores.
+
+\subsection{Seleção eficiente de dados por qualidade e cobertura}
+\citet{sachdeva2026}, em \textit{How to train data-efficient LLMs}, investigam como a curadoria de dados afeta a relação entre desempenho e recursos de treinamento. O estudo compara 22 estratégias no pré-treinamento de modelos T5 e distingue dois objetivos: priorizar exemplos de alta qualidade e ampliar a cobertura do conjunto de dados. Para o primeiro, propõe o ASK-LLM, que utiliza um modelo de linguagem auxiliar para avaliar a utilidade de cada texto. Para o segundo, apresenta o DENSITY, que estima densidades no espaço de representações e utiliza amostragem inversamente proporcional a elas para favorecer a diversidade.
+
+Nos experimentos dos autores, estratégias de cobertura frequentemente recuperam o desempenho obtido com o conjunto completo, enquanto o ASK-LLM pode superá-lo utilizando subconjuntos menores. Esses resultados dependem do cenário avaliado: o estudo considera pré-treinamento em grande escala e, na comparação principal, mantém constante a quantidade de tokens processados. Assim, reduzir os dados únicos pode implicar mais repetições desses dados, sem uma redução proporcional da computação. Os resultados não estabelecem, por si sós, que a cobertura seja superior à seleção aleatória em uma tarefa supervisionada com poucos exemplos rotulados.
+
+O presente trabalho utiliza esse estudo como motivação para investigar cobertura em outra tarefa e com outro procedimento de seleção. Os candidatos são agrupados por KMeans, e cada grupo fornece o exemplo mais próximo de seu centro. Esse procedimento procura representar regiões distintas do espaço semântico, sem estimar densidades ou executar a amostragem do DENSITY. A comparação com seleção aleatória avalia se essa adaptação é útil para os critérios linguísticos escolhidos, mantendo fixo o número de exemplos de treinamento.
+
+\subsection{Representações semânticas e modelos para português}
+\citet{wang2024} apresentam a família Multilingual E5, treinada com uma etapa contrastiva sobre pares de textos multilíngues e ajuste posterior com dados rotulados. O relatório disponibiliza modelos de diferentes tamanhos, com compromissos entre custo de inferência e qualidade das representações. O Multilingual E5 Small fundamenta a representação semântica utilizada na seleção deste projeto. Seu espaço de embeddings aproxima a similaridade entre textos, sem representar diretamente os rótulos da tarefa.
+
+\citet{souza2020} apresentam o BERTimbau, com variantes BERT-Base e BERT-Large pré-treinadas em português brasileiro no corpus brWaC. Os autores avaliam os modelos em similaridade textual, inferência textual e reconhecimento de entidades nomeadas. Esses resultados motivam seu uso como ponto de partida para o classificador deste projeto; seu desempenho nos critérios específicos de linguagem simples depende da avaliação proposta.
+
+\subsection{Posicionamento do estudo}
+Os trabalhos discutidos fornecem fundamentos complementares: PorSimples e Coh-Metrix-Port tratam de acessibilidade e complexidade textual; \citet{sachdeva2026} investigam a eficiência da seleção de dados; E5 e BERTimbau oferecem representações e parâmetros pré-treinados para as etapas do experimento. A contribuição pretendida é avaliar se a seleção por diversidade semântica favorece a identificação dos fenômenos linguísticos nessa aplicação, com critérios explícitos e orçamento reduzido de exemplos.
+
+\section{Metodologia}
+\label{sec:metodologia}
+
+\subsection{Hipótese e proposta de inovação}
+A hipótese é que selecionar 50 exemplos por diversidade semântica produza maior macro-F1 na identificação dos três critérios do que selecionar a mesma quantidade aleatoriamente. Espera-se que representantes de diferentes regiões do espaço semântico forneçam contextos mais variados ao classificador. Entretanto, diversidade temática pode não corresponder à diversidade dos fenômenos anotados; essa relação será examinada pelas métricas por critério e pela composição dos subconjuntos.
+
+A proposta de inovação é adaptar a ideia de cobertura investigada por \citet{sachdeva2026} ao ajuste supervisionado de um avaliador de linguagem simples em serviços governamentais brasileiros. O trabalho de referência estuda curadoria no pré-treinamento e propõe o amostrador DENSITY; aqui, a cobertura é aproximada por representantes de grupos KMeans, sob orçamento reduzido de exemplos. Trata-se de uma adaptação experimental e de aplicação, cuja utilidade será examinada sem pressupor ganho ou ineditismo algorítmico.
+
+Serão comparados três pares de modelos, com sementes 67, 42 e 69. Dentro de cada par, serão mantidos iguais o orçamento, a arquitetura, o checkpoint inicial, a semente de treinamento, os hiperparâmetros e as regras de validação. Somente os exemplos selecionados para treinamento diferem entre as condições. Validação e teste são comuns a todas as execuções.
+
+\subsection{Técnicas de base}
+O método combina representações semânticas, agrupamento e transferência de aprendizado. O Multilingual E5 Small \citep{wang2024}, com pesos fixos, fornece embeddings para a seleção. O KMeans agrupa esses vetores minimizando a soma das distâncias quadradas aos centros; um representante por grupo aproxima a cobertura do conjunto de candidatos. A seleção aleatória sem reposição constitui a referência. Para aprender os rótulos, utiliza-se o BERTimbau Base \citep{souza2020}, ajustando o encoder e uma camada de classificação multirrótulo. As representações do E5 orientam a escolha dos dados e não são entradas do classificador.
+
+\subsection{Corpus, partições e anotação}
+Foram coletadas páginas de serviços do gov.br em 6 de dezembro de 2026. Cada entrada reúne o título e o texto integral da seção ``O que é?'', nessa ordem, preservando parágrafos e redação original. Menus, rodapés e outras seções foram excluídos. Identificador local, URL, órgão e data e hora da coleta permitem rastrear os documentos. A verificação por URL ou igualdade do par título e definição, com normalização de espaços, não identificou duplicatas: o corpus contém 5.339 serviços de 238 órgãos. URLs foram comparadas sem fragmentos e barras finais.
+
+Antes da divisão, foi explorado um agrupamento por similaridade textual com TF-IDF e componentes conexos. Com limiar 0,95, foram obtidos 5.200 grupos, dos quais 5.132 eram unitários; o maior continha 20 serviços. A predominância de grupos unitários não correspondeu à organização esperada pelo autor, que decidiu não utilizar essa abordagem na divisão final. Esse procedimento é distinto do KMeans empregado posteriormente na seleção dos exemplos de treinamento.
+
+Na divisão adotada, os registros foram ordenados por identificador e embaralhados com \texttt{random.Random(42).shuffle}: os primeiros 200 formaram a validação, os 200 seguintes o teste e os 4.939 restantes o conjunto de candidatos. Cada página pertence a uma única partição, sem estratificação por órgão ou rótulo. Como o agrupamento por similaridade textual não foi utilizado na divisão final, conteúdos quase duplicados podem ocorrer em partições diferentes e superestimar o desempenho.
+
+O manual define três rótulos binários independentes, considerando um cidadão adulto sem formação especializada no assunto:
+\begin{enumerate}
+\item \textbf{Termo técnico sem explicação:} expressão especializada necessária para entender o serviço, sem esclarecimento acessível na entrada.
+\item \textbf{Sigla sem apresentação prévia:} sigla sem nome completo antes ou junto de sua primeira ocorrência, considerando a leitura do título antes da definição.
+\item \textbf{Inversão da ordem direta:} sujeito expresso posposto ao verbo ou à locução verbal, ou complemento verbal antecipado, conforme as exclusões do manual. Voz passiva, sujeito oculto e expressões circunstanciais iniciais não bastam para um positivo.
+\end{enumerate}
+Uma ocorrência suficiente determina o valor 1; o valor 0 indica ausência da característica no recorte. Para positivos, registram-se evidência literal e justificativa; para inversões, também uma reordenação com preservação de sentido e voz. Outras seções e páginas vinculadas não completam explicações ausentes. Dúvidas impeditivas permanecem sem rótulo até revisão.
+
+Foi utilizado o GPT-6.1 Sol, com esforço de raciocínio médio, no auxílio ao protocolo e à anotação. O piloto reuniu 20 candidatos sorteados com semente 42; o autor anotou parcelas de dez e, posteriormente, cinco exemplos, com revisão assistida por IA e preservação das respostas originais. Após discussão e aceitação das regras, o manual 0.2 foi congelado em 7 de dezembro de 2026. As anotações históricas do piloto não foram copiadas para as rodadas principais, e seus documentos não integram o teste.
+
+Os rótulos dos 241 serviços únicos selecionados para treinamento e dos 400 serviços de validação e teste foram produzidos pela IA. O autor resolveu oito pendências de treinamento e oito na rodada conjunta de validação e teste, com registro separado das intervenções. Os exemplos de treinamento foram apresentados sem identificação da estratégia, e a anotação não consultou previsões do classificador. O procedimento não constitui avaliação humana independente: as respostas de uma única pessoa, seguidas de revisão assistida, não permitem estimar concordância entre anotadores humanos; tampouco foi confirmada a ausência de consulta a respostas anteriores. As métricas serão interpretadas em relação a esses rótulos; os tempos humanos disponíveis não medem o custo integral de anotação e revisão.
+
+\subsection{Estratégias de seleção}
+\label{sec:selecao}
+As seleções utilizaram exclusivamente os 4.939 candidatos, ordenados por identificador, sem acesso aos rótulos, à validação ou ao teste. Para cada semente $s\in\{67,42,69\}$, foram escolhidos $B=50$ serviços por estratégia.
+
+\textbf{Aleatória:} sorteio uniforme sem reposição com \texttt{random.Random(s).sample}, permitindo sobreposição entre repetições, mas não dentro de um subconjunto.
+
+\textbf{Diversidade semântica:} embeddings do Multilingual E5 Small, de 384 dimensões, foram calculados uma única vez em CPU e reutilizados nas três repetições. A entrada recebeu o prefixo \texttt{query:}, seguido do título, dois saltos de linha e definição. Os pesos foram mantidos fixos na revisão registrada no repositório. Textos acima de 512 tokens, incluindo prefixo e especiais, foram divididos em blocos contíguos sem sobreposição ou descarte; cada bloco recebeu o prefixo, com título apenas no início da entrada. Foram processados 5.063 blocos, pois 124 candidatos exigiram dois. Seus vetores foram normalizados por L2, agregados pela média ponderada pelo número de tokens de conteúdo, excluindo prefixo e especiais, e normalizados novamente.
+
+Aplicou-se KMeans aos vetores finais, com 50 grupos, inicialização \texttt{k-means++}, dez inicializações, algoritmo de Lloyd, até 300 iterações, tolerância $10^{-4}$ e uma thread. Em cada grupo, foi escolhido o membro mais próximo do centro por distância euclidiana quadrada, com desempate pelo menor identificador. Isso atribui um representante a cada grupo independentemente de seu tamanho, sem garantir equilíbrio de rótulos. O procedimento não reproduz a estimativa de densidade ou a amostragem do DENSITY.
+
+As seis seleções resultaram em 241 serviços únicos. A união foi embaralhada com semente 42 e apresentada para anotação apenas com identificador, título e definição. Anotações de exemplos compartilhados foram reutilizadas, mantendo 50 serviços por condição. Tempos de seleção e de geração dos embeddings foram registrados separadamente.
+
+\subsection{Arquitetura e treinamento}
+\label{sec:arquitetura}
+O avaliador utiliza o checkpoint \path{neuralmind/bert-base-portuguese-cased}, em revisão fixa, com tokenizer que preserva maiúsculas e minúsculas. A entrada é título, dois saltos de linha e definição, sem prefixo. O texto completo é tokenizado sem truncamento e dividido em blocos contíguos de até 510 tokens, acrescidos de \texttt{[CLS]} e \texttt{[SEP]}, sem sobreposição. O título não é repetido. O lote recebe padding e máscara de atenção.
+
+Se $\mathbf{c}_{ij}$ representa o estado da última camada do encoder na posição \texttt{[CLS]} do bloco $j$ do serviço $i$, sua representação é
+\begin{equation}
+\mathbf{r}_i=\frac{\sum_{j=1}^{m_i} n_{ij}\,\mathbf{c}_{ij}}
+{\sum_{j=1}^{m_i}n_{ij}},
+\label{eq:agregacao-bertimbau}
+\end{equation}
+em que $n_{ij}$ é o número de tokens de conteúdo e $m_i$ a quantidade de blocos. Não se utiliza o pooler original nem normalização L2. Após a média, aplicam-se dropout de 0,1 e uma camada linear com três logits. A função sigmoid converte cada logit em um escore independente, permitindo rótulos simultâneos. A perda é a entropia cruzada binária sobre logits, sem pesos por classe ou critério, calculada por serviço e agregada pela média sobre serviços e critérios. Encoder e classificador são ajustados conjuntamente, com gradientes através da agregação.
+
+O procedimento preserva o conteúdo dos textos longos, mas não permite atenção entre blocos e pode separar evidências relacionadas. A auditoria de treinamento e validação encontrou no máximo dois blocos por entrada; o teste não foi consultado nessa etapa. Essa aproximação é comum às duas estratégias.
+
+\begin{table}[htbp]
+\caption{Configuração comum aos seis treinamentos}
+\label{tab:hiperparametros}
+\centering
+\begin{tabular}{ll}
+\hline
+\textbf{Parâmetro} & \textbf{Valor} \\
+\hline
+Otimizador & AdamW \\
+Taxa de aprendizado & $2\times10^{-5}$ \\
+$\beta_1$, $\beta_2$ e $\epsilon$ & $0{,}9$; $0{,}999$; $10^{-8}$ \\
+Weight decay & $0{,}01$ \\
+Serviços por lote de treino / validação & 2 / 4 \\
+Lotes por acumulação de gradientes & 4 \\
+Norma máxima dos gradientes & $1{,}0$ \\
+Dropout do classificador & $0{,}1$ \\
+Warmup & 10\% dos passos previstos \\
+Número máximo de épocas & 20 \\
+Paciência / melhora mínima & 4 épocas / $10^{-4}$ \\
+Precisão & float32 \\
+\hline
+\end{tabular}
+\end{table}
+
+Os treinamentos foram configurados para GPU no Colab. Cada execução começa do checkpoint original, com semente 67, 42 ou 69, igual dentro do par correspondente. A acumulação corresponde a até oito serviços por atualização; a janela final menor é normalizada por seu tamanho real. Vieses e normalizações não recebem weight decay, e o dropout do encoder é preservado. Após warmup linear de 10\% dos passos, arredondado para baixo, a taxa decai linearmente até o horizonte fixado em 20 épocas, sem recalculá-lo na parada antecipada.
+
+\subsection{Validação e avaliação}
+A cada época, calcula-se a perda média na validação, com dropout desativado e sem gradientes. O checkpoint é atualizado somente se a perda diminuir mais que $10^{-4}$ em relação ao melhor valor aceito; empates preservam os pesos anteriores. O treinamento termina após quatro épocas consecutivas sem melhora aceita ou ao atingir 20 épocas. O macro-F1 com limiar 0,5 é acompanhado, mas não escolhe os pesos.
+
+Após recarregar o checkpoint escolhido, ajusta-se um limiar por critério na grade de 0,10 a 0,90, com passo 0,05, maximizando o F1 na validação. Empates favorecem o limiar mais próximo de 0,5 e depois o maior; se faltar uma classe, mantém-se 0,5. A predição é positiva para escore maior ou igual ao limiar. Não há nova escolha de época após o ajuste. O teste não integra o pacote de treinamento e não participa dessas decisões; as métricas de validação não serão tratadas como estimativas independentes de desempenho.
+
+Após a conclusão das execuções, os seis modelos serão avaliados nos mesmos 200 serviços de teste, com pesos e limiares fixados. Serão apresentados precisão, revocação, F1 e suporte positivo por critério. A presença da característica é a classe positiva, e divisões por zero recebem valor zero. A métrica principal é $\operatorname{macroF1}=\frac{1}{3}\sum_{c=1}^{3}F1_c$. Para cada semente, calcula-se
+\begin{equation}
+\Delta_s=\operatorname{macroF1}_{\mathrm{div},s}
+-\operatorname{macroF1}_{\mathrm{aleat},s}.
+\label{eq:diferenca-estrategias}
+\end{equation}
+Serão relatados os valores individuais, a média e o desvio padrão amostral dos escores e das diferenças pareadas. Uma média positiva será evidência descritiva favorável à hipótese no cenário estudado, examinada junto à consistência entre sementes e aos resultados por critério. As sementes variam simultaneamente seleção e treinamento, de modo que a dispersão reúne essas duas fontes de variação. As repetições compartilham o teste e não representam três amostras independentes da população de serviços. A análise incluirá composição dos subconjuntos, sobreposições e custos registrados, sem inferir economia de esforço humano apenas do número de exemplos.
+
+\subsection{Disponibilidade e reprodutibilidade}
+O GitHub pessoal do autor é \url{https://github.com/GRochaC}. O projeto está organizado no repositório \url{https://github.com/GRochaC/ProjetoFinalRNAP_UnB2026}. Código, manual, configurações e registros das etapas permitem examinar o procedimento; revisões dos modelos, sementes, versões de bibliotecas e hashes identificam as entradas utilizadas. O detalhamento do auxílio de IA também será apresentado no relatório separado exigido pelo projeto. As épocas executadas, os tempos e as métricas finais serão incorporados à seção de experimentos após a conclusão das execuções.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{Aluísio e Gasperin, 2010}
+
+\bibitem[Aluísio e Gasperin(2010)]{aluisio2010}
+ALUÍSIO, Sandra Maria; GASPERIN, Caroline. Fostering digital inclusion and accessibility: the PorSimples project for simplification of Portuguese texts. In: NAACL HLT 2010 YOUNG INVESTIGATORS WORKSHOP ON COMPUTATIONAL APPROACHES TO LANGUAGES OF THE AMERICAS, 2010, Los Angeles. \textbf{Proceedings}. Los Angeles: Association for Computational Linguistics, 2010. p.~46--53. Disponível em: \url{https://aclanthology.org/W10-1607/}. Acesso em: 7 dez. 2026.
+
+\bibitem[Brasil(2025)]{brasil2025}
+BRASIL. Lei nº 15.263, de 14 de novembro de 2025. Institui a Política Nacional de Linguagem Simples nos órgãos e entidades da administração pública direta e indireta de todos os Poderes da União, dos Estados, do Distrito Federal e dos Municípios. \textbf{Diário Oficial da União}: seção 1, Brasília, DF, p.~1, 17 nov. 2025. Disponível em: \url{https://www2.camara.leg.br/legin/fed/lei/2025/lei-15263-14-novembro-2025-798293-publicacaooriginal-177011-pl.html}. Acesso em: 7 dez. 2026.
+
+\bibitem[Sachdeva et~al.(2026)]{sachdeva2026}
+SACHDEVA, Noveen; COLEMAN, Benjamin; KANG, Wang-Cheng; NI, Jianmo; HONG, Lichan; CHI, Ed H.; CHENG, Derek Z.; CAVERLEE, James; MCAULEY, Julian. How to train data-efficient LLMs. In: INTERNATIONAL CONFERENCE ON LEARNING REPRESENTATIONS, 14., 2026. \textbf{Proceedings}. [S.~l.]: ICLR, 2026. Disponível em: \url{https://iclr.cc/virtual/2026/poster/10006561}. Acesso em: 7 dez. 2026.
+
+\bibitem[Scarton e Aluísio(2010)]{scarton2010}
+SCARTON, Carolina Evaristo; ALUÍSIO, Sandra Maria. Análise da inteligibilidade de textos via ferramentas de processamento de língua natural: adaptando as métricas do Coh-Metrix para o português. \textbf{Linguamática}, v.~2, n.~1, p.~45--61, 2010. Disponível em: \url{https://linguamatica.com/index.php/linguamatica/article/view/44}. Acesso em: 7 dez. 2026.
+
+\bibitem[Souza, Nogueira e Lotufo(2020)]{souza2020}
+SOUZA, Fábio; NOGUEIRA, Rodrigo; LOTUFO, Roberto. BERTimbau: pretrained BERT models for Brazilian Portuguese. In: CERRI, Ricardo; PRATI, Ronaldo C. (ed.). \textbf{Intelligent systems: BRACIS 2020}. Cham: Springer, 2020. p.~403--417. DOI: \url{https://doi.org/10.1007/978-3-030-61377-8_28}. Acesso em: 7 dez. 2026.
+
+\bibitem[Wang et~al.(2024)]{wang2024}
+WANG, Liang; YANG, Nan; HUANG, Xiaolong; YANG, Linjun; MAJUMDER, Rangan; WEI, Furu. \textbf{Multilingual E5 text embeddings: a technical report}. [S.~l.]: arXiv, 2024. arXiv:2402.05672. DOI: \url{https://doi.org/10.48550/arXiv.2402.05672}. Acesso em: 7 dez. 2026.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

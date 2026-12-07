@@ -1,0 +1,69 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+    pdftitle={Relatório de auxílio de inteligência artificial -- Projeto Individual 2},
+    pdfauthor={Guilherme da Rocha Cunha}
+}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[c]{0.12\textwidth}
+    \includegraphics[width=1.6cm]{Logo_UnB.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.85\textwidth}
+    \centering
+    \textbf{Universidade de Brasília --- Departamento de Ciência da Computação}\\
+    Redes Neurais e Aprendizado Profundo --- 2026/2\\
+    Projeto Individual 2 --- Prof. Díbio
+\end{minipage}
+
+\begin{center}
+    {\large\bfseries Relatório de auxílio de inteligência artificial\par}
+    \vspace{0.15cm}
+    \textbf{Seleção de Dados por Diversidade Semântica para Avaliação de Linguagem Simples em Serviços Governamentais}
+
+    \vspace{0.2cm}
+    Guilherme da Rocha Cunha --- Matrícula: 221030007\\
+    \href{mailto:221030007@aluno.unb.br}{221030007@aluno.unb.br} --- Brasília, 7 de dezembro de 2026
+\end{center}
+
+\section{Modelo e organização do auxílio}
+O autor utilizou o Codex com o modelo GPT-6.1 Sol, em esforço de raciocínio médio, para apoiar o planejamento, a implementação, a anotação e a redação do projeto. O trabalho foi distribuído em chats dedicados às etapas do pipeline e em agentes auxiliares para tarefas delimitadas por prompts. A interação seguiu ciclos de solicitação, proposta, esclarecimento, implementação e conferência, com revisões dos arquivos e registro das decisões. Este relato foi elaborado a partir dos históricos desses chats e dos documentos do projeto.
+
+\section{Definição do tema e planejamento}
+O autor selecionou artigos de seu interesse sobre processamento de linguagem natural na lista da ICLR 2026 indicada na especificação e apresentou ao modelo o contexto de seu Trabalho de Graduação 1 (TG1), relacionado a serviços governamentais. Entre as sugestões recebidas, escolheu investigar seleção eficiente de dados para avaliar critérios de linguagem simples. A IA auxiliou na formulação registrada em \texttt{docs/definicao.md}; a escolha do tema coube ao autor.
+
+O modelo revisou o resumo de \textit{How to train data-efficient LLMs} e, posteriormente, completou sua síntese. Uma correção explicitada no histórico distinguiu os tokens únicos do corpus dos tokens processados durante o treinamento, evitando confundir redução de dados com economia de computação. A partir da definição e do resumo, o autor solicitou o pipeline, salvo em \texttt{docs/pipeline.md}, para orientar a execução.
+
+O planejamento também foi revisto. O autor propôs usar a definição do serviço como unidade de análise e decidiu substituir o critério inicial de múltiplas ideias por parágrafo pela presença de inversão da ordem direta. Após discussão das alternativas com a IA, foram adotados três rótulos e o contexto formado pelo título e pela seção ``O que é?'' completa.
+
+\section{Execução iterativa e produtos gerados}
+\textbf{Coleta e preparação.} O Codex implementou e modificou o coletor conforme solicitações sucessivas: configurações em arquivo separado, IDs inteiros, órgão de origem, gravação em lotes, cronômetro e metadados da coleta. Também gerou análise exploratória e verificação de duplicatas, preservando os dados originais. A ausência de logs persistidos na primeira coleta impediu recuperar contagens de falhas; essa ausência foi documentada e, depois, o autor solicitou a inclusão de arquivo de log. O agente também reorganizou código, dados e documentação e ajustou os caminhos.
+
+\textbf{Partições e revisão da estratégia.} Foi implementado agrupamento por similaridade textual com TF-IDF e componentes conexos, distinto do KMeans usado posteriormente na seleção. Com limiar 0,95, foram obtidos 5.200 grupos: 5.132 unitários e 68 com múltiplos serviços; o maior continha 20. A predominância de grupos unitários não correspondeu à organização esperada pelo autor, que optou por abandonar essa abordagem e adotar a divisão simples. O possível vazamento entre textos semelhantes foi registrado como limitação. Esse episódio mostra a revisão de uma proposta da IA a partir da inspeção de seus resultados.
+
+\textbf{Manual e anotação.} A IA elaborou o manual inicial, exemplos e fichas. Agentes auxiliares executaram prompts de anotação com exigências de leitura integral, evidências literais, preservação dos textos e registro de dúvidas. O piloto de 20 exemplos motivou a versão 0.2 do manual. O autor anotou parcelas de dez e, posteriormente, cinco exemplos; o agente comparou respostas e auxiliou na redação de justificativas e nas correções. As respostas originais foram preservadas, e o autor manifestou concordância antes do congelamento do protocolo.
+
+Nas rodadas principais, a IA produziu os rótulos dos 241 serviços únicos de treinamento e dos 400 de validação e teste. Dúvidas linguísticas e suspeitas de extração foram apresentadas ao autor, que resolveu oito pendências do treinamento e oito da avaliação. A autoria das fichas permaneceu atribuída à IA, com intervenções humanas registradas separadamente. Scripts verificaram a estrutura dos registros, as evidências e a preservação dos dados.
+
+\textbf{Seleção e treinamento.} O autor definiu orçamento de 50 exemplos e sementes 67, 42 e 69. Com auxílio do Codex, foram implementadas seleção aleatória e seleção por representantes de grupos semânticos. A auditoria identificou 124 candidatos acima do limite do modelo de embeddings; após explicação das alternativas e concordância do autor, adotaram-se blocos sem descarte de conteúdo. Uma interrupção do aplicativo motivou conferência e retomada dos arquivos, incluindo repetição das seleções para verificar sua reprodução.
+
+A preparação do treinamento foi solicitada de forma incremental: montagem dos seis conjuntos, escolha do BERTimbau, auditoria de tokenização e definição do tratamento de textos longos. O Codex gerou scripts, configurações, notebook e pacote para o Colab, além de orientações de upload, uso de GPU e salvamento de checkpoints. Testes locais verificaram comportamentos como agregação e retomada, sem equivaler ao treinamento completo. Na elaboração deste relatório, a etapa 6 estava em execução no Colab, e a avaliação final permanecia pendente.
+
+\textbf{Redação e documentação.} O agente auxiliou na escrita e revisão do artigo, correção de erros de LaTeX, organização das referências e condensação da metodologia para respeitar o limite de páginas. O autor conduziu a elaboração por partes e solicitou ajustes de conteúdo e formato. O auxílio incluiu também este relatório, redigido e revisado com base nos registros do processo.
+
+\section{Verificação, limites e responsabilidade}
+A participação humana incluiu escolhas de tema e escopo, leitura e aceitação do manual, anotação de parcelas, resolução de ambiguidades e condução da execução no Colab. O projeto mantém prompts, versões, configurações, metadados e relatórios em \url{https://github.com/GRochaC/ProjetoFinalRNAP_UnB2026}. Esses registros permitem distinguir sugestões, decisões e produtos das etapas.
+
+As revisões assistidas não constituem validação humana independente nem permitem medir concordância entre pessoas. Os rótulos de teste também foram produzidos por IA; portanto, o desempenho deverá ser interpretado em relação a esse procedimento de anotação. Testes de código e verificações de integridade não comprovam a correção de todos os julgamentos linguísticos. Os tempos humanos disponíveis não abrangem toda a revisão, e não foram usados como estimativa do custo completo. O autor permanece responsável pelas decisões, pela conferência do conteúdo e pela interpretação dos resultados, sem tratar respostas do modelo como evidência suficiente por si mesmas.
+
+\end{document}
