@@ -1,0 +1,60 @@
+# Ambientes virtuais e caches Python/modelos
+/.venv/
+/venv/
+/env/
+/.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# Configurações e credenciais locais
+/.aws/
+/.codex/
+/.agents/
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs, pacotes gerados e checkpoints de treinamento
+/logs/
+*.log
+/build/
+/dist/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+resultados_colab_*.zip
+modelos_colab_*.zip
+
+# Vetores regeneráveis e saídas de geração interrompida.
+# Preservar os JSON/JSONL de auditoria das execuções concluídas.
+/data/embeddings/**/*.npy
+/data/embeddings/**/*.npz
+/data/embeddings/*interrompido*/
+
+# Arquivos auxiliares do LaTeX; preservar fontes, imagens e PDFs
+*.aux
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.synctex.gz
+
+# Arquivos temporários de notebooks, editores e sistema operacional
+.ipynb_checkpoints/
+/.idea/
+/.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

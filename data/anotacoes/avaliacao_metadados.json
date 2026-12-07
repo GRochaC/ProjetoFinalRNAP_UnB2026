@@ -1,0 +1,155 @@
+{
+  "data": "2026-12-07",
+  "versao_manual": "0.2",
+  "manual_sha256": "b404c62891b67843fb544cd3b63a8bd0b60d9adb408f34fef3a50864053903bc",
+  "anotador": "agente_ia",
+  "entrada_modelo": [
+    "titulo",
+    "definicao"
+  ],
+  "mapeamento_origem": {
+    "id": "id_exemplo",
+    "nome_servico": "titulo",
+    "o_que_e": "definicao"
+  },
+  "ordem": "ordem original de cada partição",
+  "contexto_classificacao": "somente título e definição integral",
+  "tempo_humano_medido": false,
+  "duracao_ia_registrada": false,
+  "uso_teste": "avaliação final comum às estratégias; não usar para ajuste de modelo, limiares ou regras",
+  "limitacoes": [
+    "Rótulos produzidos por IA; não equivalem a anotação humana independente.",
+    "Possível vazamento por textos quase duplicados entre páginas, conforme o pipeline.",
+    "Nenhuma pendência impeditiva após resolução de Guilherme; duas dúvidas não impeditivas permanecem documentadas."
+  ],
+  "verificacao": {
+    "particoes_disjuntas_por_id_url_texto_exato_normalizado": true,
+    "validacao": {
+      "origem": "data/particoes/validacao.jsonl",
+      "entrada_sha256": "a10a60e714745b9ca05a1386fca9d7bd700f64c507d6a099c949cf80f9f02254",
+      "saida": "data/anotacoes/validacao/anotacoes.jsonl",
+      "saida_sha256": "bdf12375d112a077d020bfdb77cf9d4fef889ba9f29df20e693a4f677f97ec65",
+      "quantidade_examinada": 200,
+      "status": {
+        "concluida": 200
+      },
+      "rotulos": {
+        "termo_tecnico_sem_explicacao": {
+          "positivos": 108,
+          "negativos": 92,
+          "nulos": 0
+        },
+        "sigla_sem_apresentacao_previa": {
+          "positivos": 143,
+          "negativos": 57,
+          "nulos": 0
+        },
+        "inversao_ordem_direta": {
+          "positivos": 27,
+          "negativos": 173,
+          "nulos": 0
+        }
+      },
+      "ids_pendentes": [],
+      "duvidas": {
+        "total": 7,
+        "resolvidas": 5,
+        "abertas_impeditivas": 0,
+        "abertas_nao_impeditivas": 2
+      }
+    },
+    "teste": {
+      "origem": "data/particoes/teste.jsonl",
+      "entrada_sha256": "650bbddd46eabca92b4cfb47ed57f0db1a20b217c7dd893f86a5a028bfff8ae3",
+      "saida": "data/anotacoes/teste/anotacoes.jsonl",
+      "saida_sha256": "354547ccdb0d97834731f02c027edb761c9cebcc5ee9d00662a6af161d732604",
+      "quantidade_examinada": 200,
+      "status": {
+        "concluida": 200
+      },
+      "rotulos": {
+        "termo_tecnico_sem_explicacao": {
+          "positivos": 112,
+          "negativos": 88,
+          "nulos": 0
+        },
+        "sigla_sem_apresentacao_previa": {
+          "positivos": 140,
+          "negativos": 60,
+          "nulos": 0
+        },
+        "inversao_ordem_direta": {
+          "positivos": 24,
+          "negativos": 176,
+          "nulos": 0
+        }
+      },
+      "ids_pendentes": [],
+      "duvidas": {
+        "total": 5,
+        "resolvidas": 5,
+        "abertas_impeditivas": 0,
+        "abertas_nao_impeditivas": 0
+      }
+    }
+  },
+  "resolucao_humana": {
+    "data": "2026-12-07",
+    "responsavel": "Guilherme",
+    "fonte": "Respostas explícitas aos oito itens de pendência neste chat.",
+    "itens": [
+      {
+        "particao": "validacao",
+        "id_exemplo": 74,
+        "item": 1,
+        "resposta_literal": "posposto"
+      },
+      {
+        "particao": "validacao",
+        "id_exemplo": 2691,
+        "item": 2,
+        "resposta_literal": "sim"
+      },
+      {
+        "particao": "validacao",
+        "id_exemplo": 1525,
+        "item": 3,
+        "resposta_literal": "nome proprio"
+      },
+      {
+        "particao": "teste",
+        "id_exemplo": 4676,
+        "item": 4,
+        "resposta_literal": "acronimo"
+      },
+      {
+        "particao": "teste",
+        "id_exemplo": 3600,
+        "item": 5,
+        "resposta_literal": "acronimo"
+      },
+      {
+        "particao": "teste",
+        "id_exemplo": 3328,
+        "item": 6,
+        "resposta_literal": "sim"
+      },
+      {
+        "particao": "teste",
+        "id_exemplo": 3300,
+        "item": 7,
+        "resposta_literal": "sim"
+      },
+      {
+        "particao": "teste",
+        "id_exemplo": 4770,
+        "item": 8,
+        "resposta_literal": "fora"
+      }
+    ],
+    "autoria_fichas_preservada": "agente_ia",
+    "historico": "data/anotacoes/historico/2026-12-07_antes_resolucao_avaliacao",
+    "independencia": "Resolução humana assistida das dúvidas apresentadas pelo agente; não equivale a anotação humana independente.",
+    "auditoria_html_pelo_agente": false
+  }
+}

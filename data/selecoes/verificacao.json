@@ -1,0 +1,27 @@
+{
+  "status": "aprovado",
+  "testes_unitarios": 40,
+  "quantidade_candidatos": 4939,
+  "quantidade_blocos": 5063,
+  "forma_embeddings": [
+    4939,
+    384
+  ],
+  "tokens_preservados_em_todos_candidatos": true,
+  "blocos_dentro_limite": true,
+  "vetores_finitos_e_normalizados": true,
+  "ids_inferencia_individual": [
+    1,
+    17,
+    2675,
+    4941,
+    5339
+  ],
+  "erro_maximo_inferencia_individual": 4.845877408371502e-08,
+  "seis_selecoes_com_50_ids_distintos": true,
+  "sem_ids_de_validacao_ou_teste": true,
+  "reexecucao_selecoes_jsonl_identica": true,
+  "quantidade_uniao": 241,
+  "arquivos_particoes_anotacoes_preservados": 15,
+  "sha256_embeddings": "54a78457a81ad5346b5f92d9b5ab3a9b97cd8e813d8621382a698de5ddd57369"
+}

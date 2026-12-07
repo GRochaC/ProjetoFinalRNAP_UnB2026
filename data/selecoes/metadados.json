@@ -1,0 +1,1437 @@
+{
+  "sementes": [
+    67,
+    42,
+    69
+  ],
+  "orcamento": 50,
+  "quantidade_candidatos": 4939,
+  "sha256_candidatos": "fdee5e0d07f013c212015e6cfada50cd97f501988d53abbb0e53a20e972ff2f2",
+  "sha256_embeddings": "54a78457a81ad5346b5f92d9b5ab3a9b97cd8e813d8621382a698de5ddd57369",
+  "metadados_embeddings": {
+    "modelo": "intfloat/multilingual-e5-small",
+    "revisao": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "sementes_selecao": [
+      67,
+      42,
+      69
+    ],
+    "orcamento_por_estrategia_repeticao": 50,
+    "entrada": "/home/guilherme/UnB/2026.2/RNAP/trabalho_2/data/particoes/candidatos.jsonl",
+    "sha256_entrada": "fdee5e0d07f013c212015e6cfada50cd97f501988d53abbb0e53a20e972ff2f2",
+    "formato_texto": "query: {nome_servico}\n\n{o_que_e}",
+    "ordenacao": "id crescente",
+    "limite_tokens": 512,
+    "quantidade": 4939,
+    "tokens_minimo": 19,
+    "tokens_maximo": 784,
+    "tokens_media": 154.16602551123708,
+    "ids_acima_limite": [
+      17,
+      18,
+      41,
+      47,
+      48,
+      49,
+      51,
+      52,
+      57,
+      61,
+      69,
+      101,
+      102,
+      104,
+      105,
+      106,
+      120,
+      126,
+      134,
+      148,
+      268,
+      618,
+      852,
+      892,
+      896,
+      897,
+      905,
+      906,
+      910,
+      911,
+      914,
+      919,
+      1012,
+      1274,
+      1295,
+      1321,
+      1397,
+      1426,
+      1451,
+      1542,
+      1597,
+      1598,
+      1609,
+      1610,
+      1611,
+      1613,
+      1615,
+      1618,
+      1619,
+      1620,
+      1670,
+      1746,
+      1759,
+      1764,
+      1834,
+      2101,
+      2320,
+      2325,
+      2333,
+      2338,
+      2364,
+      2365,
+      2468,
+      2706,
+      2747,
+      2759,
+      2766,
+      2767,
+      2769,
+      2772,
+      2774,
+      2817,
+      2990,
+      3166,
+      3199,
+      3345,
+      3543,
+      3560,
+      3647,
+      3801,
+      3806,
+      3807,
+      3821,
+      3855,
+      3863,
+      3868,
+      3955,
+      3959,
+      3973,
+      3974,
+      3989,
+      4017,
+      4018,
+      4159,
+      4224,
+      4385,
+      4400,
+      4401,
+      4402,
+      4411,
+      4413,
+      4415,
+      4416,
+      4496,
+      4532,
+      4576,
+      4579,
+      4599,
+      4600,
+      4601,
+      4747,
+      4775,
+      4812,
+      4816,
+      4820,
+      4840,
+      4859,
+      4884,
+      4928,
+      4941,
+      4944,
+      5113,
+      5122,
+      5149
+    ],
+    "tratamento_longos": "blocos contíguos de tokens, sem sobreposição; prefixo em cada bloco",
+    "agregacao": "L2 por bloco; média ponderada pelos tokens de conteúdo; L2 final",
+    "quantidade_blocos": 5063,
+    "normalizacao": "L2",
+    "dispositivo": "cpu",
+    "batch_size": 32,
+    "ordem_processamento_blocos": "comprimento crescente, desempate por posição original; restaura ordem após inferência",
+    "threads_torch": 4,
+    "embeddings_gerados": true,
+    "versoes": {
+      "sentence-transformers": "6.3.0",
+      "transformers": "5.26.0",
+      "torch": "2.15.0+cpu",
+      "tokenizers": "0.23.3",
+      "huggingface-hub": "2.6.0",
+      "numpy": "2.5.5"
+    },
+    "python": "3.12.3",
+    "dimensoes": 384,
+    "duracao_segundos": 314.06418568000663,
+    "sha256_embeddings": "54a78457a81ad5346b5f92d9b5ab3a9b97cd8e813d8621382a698de5ddd57369"
+  },
+  "metodo_aleatorio": "random.Random(semente).sample sem reposição, com IDs crescentes",
+  "metodo_diversidade": "KMeans sobre vetores L2; representante mais próximo do centro dentro de cada cluster",
+  "parametros_kmeans": {
+    "n_clusters": 50,
+    "n_init": 10,
+    "algorithm": "lloyd",
+    "max_iter": 300,
+    "tol": 0.0001,
+    "init": "k-means++",
+    "threads": 1
+  },
+  "desempate": "menor ID entre distâncias mínimas iguais",
+  "repeticoes": [
+    {
+      "semente": 67,
+      "ids_aleatorio": [
+        674,
+        1041,
+        3625,
+        4140,
+        3683,
+        2370,
+        5278,
+        3806,
+        4323,
+        2470,
+        1814,
+        355,
+        1575,
+        2556,
+        316,
+        1410,
+        3892,
+        1612,
+        1101,
+        856,
+        4355,
+        2736,
+        2174,
+        3559,
+        5231,
+        121,
+        3533,
+        4666,
+        1431,
+        1364,
+        3293,
+        4600,
+        59,
+        3933,
+        2072,
+        3452,
+        367,
+        3177,
+        1427,
+        3854,
+        4965,
+        25,
+        5270,
+        3914,
+        3106,
+        2097,
+        238,
+        1225,
+        12,
+        1462
+      ],
+      "ids_diversidade": [
+        5141,
+        3827,
+        3855,
+        4662,
+        687,
+        3354,
+        836,
+        5158,
+        3095,
+        715,
+        4345,
+        2722,
+        3382,
+        3643,
+        319,
+        5080,
+        2704,
+        316,
+        1907,
+        1640,
+        4747,
+        2365,
+        2658,
+        2778,
+        5273,
+        3757,
+        2118,
+        1661,
+        2040,
+        102,
+        2578,
+        4415,
+        417,
+        3965,
+        5077,
+        3448,
+        2161,
+        4029,
+        1021,
+        2935,
+        197,
+        61,
+        1735,
+        1720,
+        1365,
+        2674,
+        4239,
+        4922,
+        2750,
+        5294
+      ],
+      "sobreposicao": [
+        316
+      ],
+      "duracao_aleatorio_segundos": 6.640299397986382e-05,
+      "duracao_diversidade_segundos": 2.2663101369980723,
+      "representantes": [
+        {
+          "cluster": 0,
+          "id": 5141,
+          "distancia_quadrada_centro": 0.07072079181671143,
+          "tamanho_cluster": 115
+        },
+        {
+          "cluster": 1,
+          "id": 3827,
+          "distancia_quadrada_centro": 0.07823385298252106,
+          "tamanho_cluster": 146
+        },
+        {
+          "cluster": 2,
+          "id": 3855,
+          "distancia_quadrada_centro": 0.09532776474952698,
+          "tamanho_cluster": 130
+        },
+        {
+          "cluster": 3,
+          "id": 4662,
+          "distancia_quadrada_centro": 0.06909754872322083,
+          "tamanho_cluster": 59
+        },
+        {
+          "cluster": 4,
+          "id": 687,
+          "distancia_quadrada_centro": 0.03368730470538139,
+          "tamanho_cluster": 107
+        },
+        {
+          "cluster": 5,
+          "id": 3354,
+          "distancia_quadrada_centro": 0.07512947916984558,
+          "tamanho_cluster": 87
+        },
+        {
+          "cluster": 6,
+          "id": 836,
+          "distancia_quadrada_centro": 0.08695352077484131,
+          "tamanho_cluster": 104
+        },
+        {
+          "cluster": 7,
+          "id": 5158,
+          "distancia_quadrada_centro": 0.06475117802619934,
+          "tamanho_cluster": 105
+        },
+        {
+          "cluster": 8,
+          "id": 3095,
+          "distancia_quadrada_centro": 0.07980641722679138,
+          "tamanho_cluster": 132
+        },
+        {
+          "cluster": 9,
+          "id": 715,
+          "distancia_quadrada_centro": 0.08072484284639359,
+          "tamanho_cluster": 187
+        },
+        {
+          "cluster": 10,
+          "id": 4345,
+          "distancia_quadrada_centro": 0.08514145016670227,
+          "tamanho_cluster": 305
+        },
+        {
+          "cluster": 11,
+          "id": 2722,
+          "distancia_quadrada_centro": 0.02695167250931263,
+          "tamanho_cluster": 66
+        },
+        {
+          "cluster": 12,
+          "id": 3382,
+          "distancia_quadrada_centro": 0.03233953192830086,
+          "tamanho_cluster": 46
+        },
+        {
+          "cluster": 13,
+          "id": 3643,
+          "distancia_quadrada_centro": 0.08959725499153137,
+          "tamanho_cluster": 333
+        },
+        {
+          "cluster": 14,
+          "id": 319,
+          "distancia_quadrada_centro": 0.09350961446762085,
+          "tamanho_cluster": 120
+        },
+        {
+          "cluster": 15,
+          "id": 5080,
+          "distancia_quadrada_centro": 0.05008985847234726,
+          "tamanho_cluster": 28
+        },
+        {
+          "cluster": 16,
+          "id": 2704,
+          "distancia_quadrada_centro": 0.060710418969392776,
+          "tamanho_cluster": 44
+        },
+        {
+          "cluster": 17,
+          "id": 316,
+          "distancia_quadrada_centro": 0.0950455293059349,
+          "tamanho_cluster": 91
+        },
+        {
+          "cluster": 18,
+          "id": 1907,
+          "distancia_quadrada_centro": 0.04476534575223923,
+          "tamanho_cluster": 46
+        },
+        {
+          "cluster": 19,
+          "id": 1640,
+          "distancia_quadrada_centro": 0.07887101918458939,
+          "tamanho_cluster": 145
+        },
+        {
+          "cluster": 20,
+          "id": 4747,
+          "distancia_quadrada_centro": 0.07440471649169922,
+          "tamanho_cluster": 150
+        },
+        {
+          "cluster": 21,
+          "id": 2365,
+          "distancia_quadrada_centro": 0.06091931834816933,
+          "tamanho_cluster": 124
+        },
+        {
+          "cluster": 22,
+          "id": 2658,
+          "distancia_quadrada_centro": 0.02618400566279888,
+          "tamanho_cluster": 91
+        },
+        {
+          "cluster": 23,
+          "id": 2778,
+          "distancia_quadrada_centro": 0.0839565321803093,
+          "tamanho_cluster": 235
+        },
+        {
+          "cluster": 24,
+          "id": 5273,
+          "distancia_quadrada_centro": 0.01722407341003418,
+          "tamanho_cluster": 36
+        },
+        {
+          "cluster": 25,
+          "id": 3757,
+          "distancia_quadrada_centro": 0.08408219367265701,
+          "tamanho_cluster": 115
+        },
+        {
+          "cluster": 26,
+          "id": 2118,
+          "distancia_quadrada_centro": 0.07686237245798111,
+          "tamanho_cluster": 112
+        },
+        {
+          "cluster": 27,
+          "id": 1661,
+          "distancia_quadrada_centro": 0.06425943225622177,
+          "tamanho_cluster": 52
+        },
+        {
+          "cluster": 28,
+          "id": 2040,
+          "distancia_quadrada_centro": 0.07948952913284302,
+          "tamanho_cluster": 104
+        },
+        {
+          "cluster": 29,
+          "id": 102,
+          "distancia_quadrada_centro": 0.03981506824493408,
+          "tamanho_cluster": 45
+        },
+        {
+          "cluster": 30,
+          "id": 2578,
+          "distancia_quadrada_centro": 0.01776152476668358,
+          "tamanho_cluster": 32
+        },
+        {
+          "cluster": 31,
+          "id": 4415,
+          "distancia_quadrada_centro": 0.06019050255417824,
+          "tamanho_cluster": 108
+        },
+        {
+          "cluster": 32,
+          "id": 417,
+          "distancia_quadrada_centro": 0.053897105157375336,
+          "tamanho_cluster": 131
+        },
+        {
+          "cluster": 33,
+          "id": 3965,
+          "distancia_quadrada_centro": 0.08813537657260895,
+          "tamanho_cluster": 144
+        },
+        {
+          "cluster": 34,
+          "id": 5077,
+          "distancia_quadrada_centro": 0.020082145929336548,
+          "tamanho_cluster": 49
+        },
+        {
+          "cluster": 35,
+          "id": 3448,
+          "distancia_quadrada_centro": 0.04982741177082062,
+          "tamanho_cluster": 36
+        },
+        {
+          "cluster": 36,
+          "id": 2161,
+          "distancia_quadrada_centro": 0.09434239566326141,
+          "tamanho_cluster": 121
+        },
+        {
+          "cluster": 37,
+          "id": 4029,
+          "distancia_quadrada_centro": 0.055410511791706085,
+          "tamanho_cluster": 46
+        },
+        {
+          "cluster": 38,
+          "id": 1021,
+          "distancia_quadrada_centro": 0.021196715533733368,
+          "tamanho_cluster": 18
+        },
+        {
+          "cluster": 39,
+          "id": 2935,
+          "distancia_quadrada_centro": 0.04359067976474762,
+          "tamanho_cluster": 93
+        },
+        {
+          "cluster": 40,
+          "id": 197,
+          "distancia_quadrada_centro": 0.05718836560845375,
+          "tamanho_cluster": 52
+        },
+        {
+          "cluster": 41,
+          "id": 61,
+          "distancia_quadrada_centro": 0.07103538513183594,
+          "tamanho_cluster": 67
+        },
+        {
+          "cluster": 42,
+          "id": 1735,
+          "distancia_quadrada_centro": 0.06103263422846794,
+          "tamanho_cluster": 86
+        },
+        {
+          "cluster": 43,
+          "id": 1720,
+          "distancia_quadrada_centro": 0.059863168746232986,
+          "tamanho_cluster": 64
+        },
+        {
+          "cluster": 44,
+          "id": 1365,
+          "distancia_quadrada_centro": 0.044513408094644547,
+          "tamanho_cluster": 69
+        },
+        {
+          "cluster": 45,
+          "id": 2674,
+          "distancia_quadrada_centro": 0.07254160940647125,
+          "tamanho_cluster": 98
+        },
+        {
+          "cluster": 46,
+          "id": 4239,
+          "distancia_quadrada_centro": 0.06362350285053253,
+          "tamanho_cluster": 56
+        },
+        {
+          "cluster": 47,
+          "id": 4922,
+          "distancia_quadrada_centro": 0.07743407040834427,
+          "tamanho_cluster": 107
+        },
+        {
+          "cluster": 48,
+          "id": 2750,
+          "distancia_quadrada_centro": 0.05248069390654564,
+          "tamanho_cluster": 47
+        },
+        {
+          "cluster": 49,
+          "id": 5294,
+          "distancia_quadrada_centro": 0.015892324969172478,
+          "tamanho_cluster": 55
+        }
+      ]
+    },
+    {
+      "semente": 42,
+      "ids_aleatorio": [
+        998,
+        228,
+        2445,
+        2179,
+        1987,
+        1249,
+        921,
+        4833,
+        783,
+        5224,
+        3742,
+        288,
+        272,
+        841,
+        1947,
+        2069,
+        4477,
+        5332,
+        244,
+        4968,
+        1771,
+        4830,
+        3720,
+        1962,
+        3977,
+        5211,
+        2471,
+        59,
+        1423,
+        3748,
+        3022,
+        2469,
+        1387,
+        1918,
+        2989,
+        919,
+        831,
+        3374,
+        867,
+        3186,
+        3054,
+        2349,
+        393,
+        4069,
+        4752,
+        1118,
+        3361,
+        710,
+        4892,
+        2604
+      ],
+      "ids_diversidade": [
+        3643,
+        504,
+        1661,
+        2750,
+        1935,
+        5292,
+        2391,
+        3095,
+        302,
+        1907,
+        687,
+        3407,
+        2365,
+        102,
+        3827,
+        2658,
+        4697,
+        4601,
+        5221,
+        417,
+        5294,
+        2574,
+        201,
+        531,
+        4240,
+        4850,
+        1812,
+        2706,
+        1365,
+        2935,
+        2578,
+        1750,
+        4922,
+        1942,
+        5140,
+        1270,
+        1021,
+        3382,
+        381,
+        4135,
+        1060,
+        3965,
+        5273,
+        357,
+        3685,
+        4415,
+        715,
+        3203,
+        932,
+        1640
+      ],
+      "sobreposicao": [],
+      "duracao_aleatorio_segundos": 4.28060011472553e-05,
+      "duracao_diversidade_segundos": 2.2867237659957027,
+      "representantes": [
+        {
+          "cluster": 0,
+          "id": 3643,
+          "distancia_quadrada_centro": 0.08851566910743713,
+          "tamanho_cluster": 209
+        },
+        {
+          "cluster": 1,
+          "id": 504,
+          "distancia_quadrada_centro": 0.04988721385598183,
+          "tamanho_cluster": 28
+        },
+        {
+          "cluster": 2,
+          "id": 1661,
+          "distancia_quadrada_centro": 0.06767871975898743,
+          "tamanho_cluster": 64
+        },
+        {
+          "cluster": 3,
+          "id": 2750,
+          "distancia_quadrada_centro": 0.05248069390654564,
+          "tamanho_cluster": 47
+        },
+        {
+          "cluster": 4,
+          "id": 1935,
+          "distancia_quadrada_centro": 0.06493568420410156,
+          "tamanho_cluster": 58
+        },
+        {
+          "cluster": 5,
+          "id": 5292,
+          "distancia_quadrada_centro": 0.06375499069690704,
+          "tamanho_cluster": 47
+        },
+        {
+          "cluster": 6,
+          "id": 2391,
+          "distancia_quadrada_centro": 0.028257576748728752,
+          "tamanho_cluster": 75
+        },
+        {
+          "cluster": 7,
+          "id": 3095,
+          "distancia_quadrada_centro": 0.07828091084957123,
+          "tamanho_cluster": 116
+        },
+        {
+          "cluster": 8,
+          "id": 302,
+          "distancia_quadrada_centro": 0.07811567187309265,
+          "tamanho_cluster": 110
+        },
+        {
+          "cluster": 9,
+          "id": 1907,
+          "distancia_quadrada_centro": 0.04956104978919029,
+          "tamanho_cluster": 60
+        },
+        {
+          "cluster": 10,
+          "id": 687,
+          "distancia_quadrada_centro": 0.03368730470538139,
+          "tamanho_cluster": 107
+        },
+        {
+          "cluster": 11,
+          "id": 3407,
+          "distancia_quadrada_centro": 0.05492117255926132,
+          "tamanho_cluster": 37
+        },
+        {
+          "cluster": 12,
+          "id": 2365,
+          "distancia_quadrada_centro": 0.05499298870563507,
+          "tamanho_cluster": 153
+        },
+        {
+          "cluster": 13,
+          "id": 102,
+          "distancia_quadrada_centro": 0.060235582292079926,
+          "tamanho_cluster": 103
+        },
+        {
+          "cluster": 14,
+          "id": 3827,
+          "distancia_quadrada_centro": 0.07988511025905609,
+          "tamanho_cluster": 148
+        },
+        {
+          "cluster": 15,
+          "id": 2658,
+          "distancia_quadrada_centro": 0.026962928473949432,
+          "tamanho_cluster": 88
+        },
+        {
+          "cluster": 16,
+          "id": 4697,
+          "distancia_quadrada_centro": 0.0870455801486969,
+          "tamanho_cluster": 96
+        },
+        {
+          "cluster": 17,
+          "id": 4601,
+          "distancia_quadrada_centro": 0.07498069107532501,
+          "tamanho_cluster": 166
+        },
+        {
+          "cluster": 18,
+          "id": 5221,
+          "distancia_quadrada_centro": 0.06853602081537247,
+          "tamanho_cluster": 50
+        },
+        {
+          "cluster": 19,
+          "id": 417,
+          "distancia_quadrada_centro": 0.01986021175980568,
+          "tamanho_cluster": 30
+        },
+        {
+          "cluster": 20,
+          "id": 5294,
+          "distancia_quadrada_centro": 0.01588815450668335,
+          "tamanho_cluster": 56
+        },
+        {
+          "cluster": 21,
+          "id": 2574,
+          "distancia_quadrada_centro": 0.028694359585642815,
+          "tamanho_cluster": 59
+        },
+        {
+          "cluster": 22,
+          "id": 201,
+          "distancia_quadrada_centro": 0.051510151475667953,
+          "tamanho_cluster": 43
+        },
+        {
+          "cluster": 23,
+          "id": 531,
+          "distancia_quadrada_centro": 0.056786008179187775,
+          "tamanho_cluster": 84
+        },
+        {
+          "cluster": 24,
+          "id": 4240,
+          "distancia_quadrada_centro": 0.06652887165546417,
+          "tamanho_cluster": 57
+        },
+        {
+          "cluster": 25,
+          "id": 4850,
+          "distancia_quadrada_centro": 0.07543548941612244,
+          "tamanho_cluster": 210
+        },
+        {
+          "cluster": 26,
+          "id": 1812,
+          "distancia_quadrada_centro": 0.07684533298015594,
+          "tamanho_cluster": 149
+        },
+        {
+          "cluster": 27,
+          "id": 2706,
+          "distancia_quadrada_centro": 0.08559615910053253,
+          "tamanho_cluster": 159
+        },
+        {
+          "cluster": 28,
+          "id": 1365,
+          "distancia_quadrada_centro": 0.040676746517419815,
+          "tamanho_cluster": 59
+        },
+        {
+          "cluster": 29,
+          "id": 2935,
+          "distancia_quadrada_centro": 0.043528083711862564,
+          "tamanho_cluster": 94
+        },
+        {
+          "cluster": 30,
+          "id": 2578,
+          "distancia_quadrada_centro": 0.01777491346001625,
+          "tamanho_cluster": 31
+        },
+        {
+          "cluster": 31,
+          "id": 1750,
+          "distancia_quadrada_centro": 0.06109219789505005,
+          "tamanho_cluster": 103
+        },
+        {
+          "cluster": 32,
+          "id": 4922,
+          "distancia_quadrada_centro": 0.07503139227628708,
+          "tamanho_cluster": 182
+        },
+        {
+          "cluster": 33,
+          "id": 1942,
+          "distancia_quadrada_centro": 0.05456267297267914,
+          "tamanho_cluster": 36
+        },
+        {
+          "cluster": 34,
+          "id": 5140,
+          "distancia_quadrada_centro": 0.05950841307640076,
+          "tamanho_cluster": 79
+        },
+        {
+          "cluster": 35,
+          "id": 1270,
+          "distancia_quadrada_centro": 0.09263256937265396,
+          "tamanho_cluster": 150
+        },
+        {
+          "cluster": 36,
+          "id": 1021,
+          "distancia_quadrada_centro": 0.021196715533733368,
+          "tamanho_cluster": 18
+        },
+        {
+          "cluster": 37,
+          "id": 3382,
+          "distancia_quadrada_centro": 0.038531288504600525,
+          "tamanho_cluster": 56
+        },
+        {
+          "cluster": 38,
+          "id": 381,
+          "distancia_quadrada_centro": 0.08939000219106674,
+          "tamanho_cluster": 280
+        },
+        {
+          "cluster": 39,
+          "id": 4135,
+          "distancia_quadrada_centro": 0.08778023719787598,
+          "tamanho_cluster": 174
+        },
+        {
+          "cluster": 40,
+          "id": 1060,
+          "distancia_quadrada_centro": 0.05401298776268959,
+          "tamanho_cluster": 47
+        },
+        {
+          "cluster": 41,
+          "id": 3965,
+          "distancia_quadrada_centro": 0.09241051226854324,
+          "tamanho_cluster": 158
+        },
+        {
+          "cluster": 42,
+          "id": 5273,
+          "distancia_quadrada_centro": 0.03853607177734375,
+          "tamanho_cluster": 59
+        },
+        {
+          "cluster": 43,
+          "id": 357,
+          "distancia_quadrada_centro": 0.08289051055908203,
+          "tamanho_cluster": 136
+        },
+        {
+          "cluster": 44,
+          "id": 3685,
+          "distancia_quadrada_centro": 0.07653063535690308,
+          "tamanho_cluster": 104
+        },
+        {
+          "cluster": 45,
+          "id": 4415,
+          "distancia_quadrada_centro": 0.061765555292367935,
+          "tamanho_cluster": 123
+        },
+        {
+          "cluster": 46,
+          "id": 715,
+          "distancia_quadrada_centro": 0.06526374816894531,
+          "tamanho_cluster": 71
+        },
+        {
+          "cluster": 47,
+          "id": 3203,
+          "distancia_quadrada_centro": 0.0886550098657608,
+          "tamanho_cluster": 116
+        },
+        {
+          "cluster": 48,
+          "id": 932,
+          "distancia_quadrada_centro": 0.07425227761268616,
+          "tamanho_cluster": 92
+        },
+        {
+          "cluster": 49,
+          "id": 1640,
+          "distancia_quadrada_centro": 0.08051356673240662,
+          "tamanho_cluster": 162
+        }
+      ]
+    },
+    {
+      "semente": 69,
+      "ids_aleatorio": [
+        335,
+        859,
+        1485,
+        601,
+        3060,
+        2914,
+        4869,
+        3676,
+        4115,
+        3796,
+        5021,
+        3877,
+        4602,
+        2852,
+        4958,
+        4858,
+        3898,
+        1270,
+        3657,
+        3481,
+        581,
+        3675,
+        2541,
+        1317,
+        1744,
+        1276,
+        2753,
+        1880,
+        4460,
+        1849,
+        927,
+        892,
+        3438,
+        589,
+        2327,
+        3306,
+        366,
+        569,
+        842,
+        1945,
+        277,
+        1299,
+        2214,
+        2174,
+        2431,
+        1345,
+        4242,
+        726,
+        2917,
+        2340
+      ],
+      "ids_diversidade": [
+        102,
+        1365,
+        4921,
+        5294,
+        1650,
+        1162,
+        537,
+        5077,
+        2750,
+        2512,
+        2365,
+        197,
+        4662,
+        4783,
+        3651,
+        3448,
+        687,
+        302,
+        715,
+        5141,
+        3965,
+        1619,
+        417,
+        1021,
+        3046,
+        5273,
+        4697,
+        1735,
+        2578,
+        4415,
+        1060,
+        1640,
+        5158,
+        3391,
+        3922,
+        358,
+        3203,
+        609,
+        4327,
+        1720,
+        4601,
+        4239,
+        3821,
+        3785,
+        2118,
+        3095,
+        1581,
+        2470,
+        2935,
+        2657
+      ],
+      "sobreposicao": [],
+      "duracao_aleatorio_segundos": 4.6891989768482745e-05,
+      "duracao_diversidade_segundos": 2.239278758992441,
+      "representantes": [
+        {
+          "cluster": 0,
+          "id": 102,
+          "distancia_quadrada_centro": 0.05991045758128166,
+          "tamanho_cluster": 103
+        },
+        {
+          "cluster": 1,
+          "id": 1365,
+          "distancia_quadrada_centro": 0.043780505657196045,
+          "tamanho_cluster": 67
+        },
+        {
+          "cluster": 2,
+          "id": 4921,
+          "distancia_quadrada_centro": 0.0828525722026825,
+          "tamanho_cluster": 147
+        },
+        {
+          "cluster": 3,
+          "id": 5294,
+          "distancia_quadrada_centro": 0.02318781614303589,
+          "tamanho_cluster": 95
+        },
+        {
+          "cluster": 4,
+          "id": 1650,
+          "distancia_quadrada_centro": 0.08082163333892822,
+          "tamanho_cluster": 157
+        },
+        {
+          "cluster": 5,
+          "id": 1162,
+          "distancia_quadrada_centro": 0.084012471139431,
+          "tamanho_cluster": 138
+        },
+        {
+          "cluster": 6,
+          "id": 537,
+          "distancia_quadrada_centro": 0.05383776128292084,
+          "tamanho_cluster": 73
+        },
+        {
+          "cluster": 7,
+          "id": 5077,
+          "distancia_quadrada_centro": 0.01813613623380661,
+          "tamanho_cluster": 53
+        },
+        {
+          "cluster": 8,
+          "id": 2750,
+          "distancia_quadrada_centro": 0.05248069390654564,
+          "tamanho_cluster": 47
+        },
+        {
+          "cluster": 9,
+          "id": 2512,
+          "distancia_quadrada_centro": 0.02460804581642151,
+          "tamanho_cluster": 67
+        },
+        {
+          "cluster": 10,
+          "id": 2365,
+          "distancia_quadrada_centro": 0.055204253643751144,
+          "tamanho_cluster": 153
+        },
+        {
+          "cluster": 11,
+          "id": 197,
+          "distancia_quadrada_centro": 0.0545712448656559,
+          "tamanho_cluster": 47
+        },
+        {
+          "cluster": 12,
+          "id": 4662,
+          "distancia_quadrada_centro": 0.0714113637804985,
+          "tamanho_cluster": 57
+        },
+        {
+          "cluster": 13,
+          "id": 4783,
+          "distancia_quadrada_centro": 0.08360669761896133,
+          "tamanho_cluster": 162
+        },
+        {
+          "cluster": 14,
+          "id": 3651,
+          "distancia_quadrada_centro": 0.06825298070907593,
+          "tamanho_cluster": 79
+        },
+        {
+          "cluster": 15,
+          "id": 3448,
+          "distancia_quadrada_centro": 0.050280652940273285,
+          "tamanho_cluster": 37
+        },
+        {
+          "cluster": 16,
+          "id": 687,
+          "distancia_quadrada_centro": 0.03368730470538139,
+          "tamanho_cluster": 107
+        },
+        {
+          "cluster": 17,
+          "id": 302,
+          "distancia_quadrada_centro": 0.09079454094171524,
+          "tamanho_cluster": 144
+        },
+        {
+          "cluster": 18,
+          "id": 715,
+          "distancia_quadrada_centro": 0.07847626507282257,
+          "tamanho_cluster": 155
+        },
+        {
+          "cluster": 19,
+          "id": 5141,
+          "distancia_quadrada_centro": 0.06419692933559418,
+          "tamanho_cluster": 81
+        },
+        {
+          "cluster": 20,
+          "id": 3965,
+          "distancia_quadrada_centro": 0.09008615463972092,
+          "tamanho_cluster": 142
+        },
+        {
+          "cluster": 21,
+          "id": 1619,
+          "distancia_quadrada_centro": 0.08778708428144455,
+          "tamanho_cluster": 97
+        },
+        {
+          "cluster": 22,
+          "id": 417,
+          "distancia_quadrada_centro": 0.03886149823665619,
+          "tamanho_cluster": 70
+        },
+        {
+          "cluster": 23,
+          "id": 1021,
+          "distancia_quadrada_centro": 0.021196715533733368,
+          "tamanho_cluster": 18
+        },
+        {
+          "cluster": 24,
+          "id": 3046,
+          "distancia_quadrada_centro": 0.07413722574710846,
+          "tamanho_cluster": 141
+        },
+        {
+          "cluster": 25,
+          "id": 5273,
+          "distancia_quadrada_centro": 0.037321023643016815,
+          "tamanho_cluster": 60
+        },
+        {
+          "cluster": 26,
+          "id": 4697,
+          "distancia_quadrada_centro": 0.0801689624786377,
+          "tamanho_cluster": 100
+        },
+        {
+          "cluster": 27,
+          "id": 1735,
+          "distancia_quadrada_centro": 0.06698058545589447,
+          "tamanho_cluster": 120
+        },
+        {
+          "cluster": 28,
+          "id": 2578,
+          "distancia_quadrada_centro": 0.01776152476668358,
+          "tamanho_cluster": 32
+        },
+        {
+          "cluster": 29,
+          "id": 4415,
+          "distancia_quadrada_centro": 0.060767367482185364,
+          "tamanho_cluster": 119
+        },
+        {
+          "cluster": 30,
+          "id": 1060,
+          "distancia_quadrada_centro": 0.05348780378699303,
+          "tamanho_cluster": 48
+        },
+        {
+          "cluster": 31,
+          "id": 1640,
+          "distancia_quadrada_centro": 0.08048833906650543,
+          "tamanho_cluster": 170
+        },
+        {
+          "cluster": 32,
+          "id": 5158,
+          "distancia_quadrada_centro": 0.06608164310455322,
+          "tamanho_cluster": 126
+        },
+        {
+          "cluster": 33,
+          "id": 3391,
+          "distancia_quadrada_centro": 0.0580880343914032,
+          "tamanho_cluster": 41
+        },
+        {
+          "cluster": 34,
+          "id": 3922,
+          "distancia_quadrada_centro": 0.044327668845653534,
+          "tamanho_cluster": 70
+        },
+        {
+          "cluster": 35,
+          "id": 358,
+          "distancia_quadrada_centro": 0.08756586909294128,
+          "tamanho_cluster": 181
+        },
+        {
+          "cluster": 36,
+          "id": 3203,
+          "distancia_quadrada_centro": 0.08796469867229462,
+          "tamanho_cluster": 111
+        },
+        {
+          "cluster": 37,
+          "id": 609,
+          "distancia_quadrada_centro": 0.08400312811136246,
+          "tamanho_cluster": 215
+        },
+        {
+          "cluster": 38,
+          "id": 4327,
+          "distancia_quadrada_centro": 0.055490538477897644,
+          "tamanho_cluster": 33
+        },
+        {
+          "cluster": 39,
+          "id": 1720,
+          "distancia_quadrada_centro": 0.06102463975548744,
+          "tamanho_cluster": 71
+        },
+        {
+          "cluster": 40,
+          "id": 4601,
+          "distancia_quadrada_centro": 0.07744987308979034,
+          "tamanho_cluster": 151
+        },
+        {
+          "cluster": 41,
+          "id": 4239,
+          "distancia_quadrada_centro": 0.06406138092279434,
+          "tamanho_cluster": 52
+        },
+        {
+          "cluster": 42,
+          "id": 3821,
+          "distancia_quadrada_centro": 0.07630203664302826,
+          "tamanho_cluster": 89
+        },
+        {
+          "cluster": 43,
+          "id": 3785,
+          "distancia_quadrada_centro": 0.0936279147863388,
+          "tamanho_cluster": 217
+        },
+        {
+          "cluster": 44,
+          "id": 2118,
+          "distancia_quadrada_centro": 0.07062460482120514,
+          "tamanho_cluster": 78
+        },
+        {
+          "cluster": 45,
+          "id": 3095,
+          "distancia_quadrada_centro": 0.0788789913058281,
+          "tamanho_cluster": 127
+        },
+        {
+          "cluster": 46,
+          "id": 1581,
+          "distancia_quadrada_centro": 0.07291480898857117,
+          "tamanho_cluster": 87
+        },
+        {
+          "cluster": 47,
+          "id": 2470,
+          "distancia_quadrada_centro": 0.014408780261874199,
+          "tamanho_cluster": 49
+        },
+        {
+          "cluster": 48,
+          "id": 2935,
+          "distancia_quadrada_centro": 0.043646618723869324,
+          "tamanho_cluster": 95
+        },
+        {
+          "cluster": 49,
+          "id": 2657,
+          "distancia_quadrada_centro": 0.0284045971930027,
+          "tamanho_cluster": 60
+        }
+      ]
+    }
+  ],
+  "quantidade_uniao": 241,
+  "semente_ordem_anotacao": 42,
+  "duracao_segundos": 6.9288932389899855,
+  "versoes": {
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "threadpoolctl": "3.8.0"
+  }
+}

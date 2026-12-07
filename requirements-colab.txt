@@ -1,0 +1,3 @@
+# Manter o PyTorch com CUDA fornecido pelo Colab (>=2.6).
+# Registrar todas as versões efetivas em cada execução.
+transformers==5.26.0

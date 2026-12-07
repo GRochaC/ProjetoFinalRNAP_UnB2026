@@ -1,0 +1,8 @@
+{
+  "semente": 42,
+  "quantidades": {
+    "validacao": 200,
+    "teste": 200,
+    "candidatos": 4939
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "versao": 1,
+  "criterios_na_ordem_das_labels": [
+    "termo_tecnico_sem_explicacao",
+    "sigla_sem_apresentacao_previa",
+    "inversao_ordem_direta"
+  ],
+  "formato_texto": "titulo + dois saltos de linha + definicao integral",
+  "autoria_rotulos": [
+    "agente_ia"
+  ],
+  "fontes_sha256": {
+    "data/anotacoes/treinamento/anotacoes.jsonl": "a6a0de3d0fd54f87c96ea7baa1867c79839c01f49dbfd9d64b56daee3c24772d",
+    "data/anotacoes/validacao/anotacoes.jsonl": "bdf12375d112a077d020bfdb77cf9d4fef889ba9f29df20e693a4f677f97ec65",
+    "data/particoes/validacao.jsonl": "a10a60e714745b9ca05a1386fca9d7bd700f64c507d6a099c949cf80f9f02254",
+    "data/particoes/teste.jsonl": "650bbddd46eabca92b4cfb47ed57f0db1a20b217c7dd893f86a5a028bfff8ae3",
+    "data/selecoes/semente_67/aleatorio.jsonl": "ba96e188160caaf4f3bd8614300aea5960b96451faba22447e66aa691e915f20",
+    "data/selecoes/semente_67/diversidade.jsonl": "86088523b5fb529d8d41865f1068ead9a2f412d197315226cff1b3451fcac294",
+    "data/selecoes/semente_42/aleatorio.jsonl": "cb154dda7db4e4bb8aa068cd108f4e96818201ddca85e85d0f1885f0d2fa6ef1",
+    "data/selecoes/semente_42/diversidade.jsonl": "1ef05f85ba378d448f782eed6e5b97a03444a960d4a7520894728857dc30dff6",
+    "data/selecoes/semente_69/aleatorio.jsonl": "f3dbabd9bedaafeb008775ce1f5306adbcbc9f5e7575a6a57f470fa01c7f5377",
+    "data/selecoes/semente_69/diversidade.jsonl": "1112878ad4e40ae3f6053c293774da12325fa452d704c8c41062815f31c6e49e"
+  },
+  "execucoes": [
+    {
+      "semente_selecao": 67,
+      "estrategia": "aleatorio",
+      "arquivo_treino": "semente_67/aleatorio.jsonl",
+      "arquivo_validacao": "validacao.jsonl"
+    },
+    {
+      "semente_selecao": 67,
+      "estrategia": "diversidade",
+      "arquivo_treino": "semente_67/diversidade.jsonl",
+      "arquivo_validacao": "validacao.jsonl"
+    },
+    {
+      "semente_selecao": 42,
+      "estrategia": "aleatorio",
+      "arquivo_treino": "semente_42/aleatorio.jsonl",
+      "arquivo_validacao": "validacao.jsonl"
+    },
+    {
+      "semente_selecao": 42,
+      "estrategia": "diversidade",
+      "arquivo_treino": "semente_42/diversidade.jsonl",
+      "arquivo_validacao": "validacao.jsonl"
+    },
+    {
+      "semente_selecao": 69,
+      "estrategia": "aleatorio",
+      "arquivo_treino": "semente_69/aleatorio.jsonl",
+      "arquivo_validacao": "validacao.jsonl"
+    },
+    {
+      "semente_selecao": 69,
+      "estrategia": "diversidade",
+      "arquivo_treino": "semente_69/diversidade.jsonl",
+      "arquivo_validacao": "validacao.jsonl"
+    }
+  ],
+  "modelo_e_configuracao": "a definir no próximo incremento",
+  "sementes_treinamento": "a definir; usar a mesma semente em cada par",
+  "arquivos": {
+    "validacao.jsonl": {
+      "quantidade": 200,
+      "sha256": "32301af201fb1b496ca06ffa1a12fde800292bd9f13623864199e21e1d88d103"
+    },
+    "semente_67/aleatorio.jsonl": {
+      "quantidade": 50,
+      "sha256": "69561e2f4bd2726294e6f6431e0dde6d4a3e72fb1d39a9f0c2a40a6537cda908"
+    },
+    "semente_67/diversidade.jsonl": {
+      "quantidade": 50,
+      "sha256": "9c608fefac6a6ea60e881aceba70ce01efd63c1fb8e79bdcb0e77ed9afcbdc69"
+    },
+    "semente_42/aleatorio.jsonl": {
+      "quantidade": 50,
+      "sha256": "92d9c4e16fe9546393c53c4d186c963fdfdc3f5e4aec65d2dbac89ac1ac2e8c7"
+    },
+    "semente_42/diversidade.jsonl": {
+      "quantidade": 50,
+      "sha256": "5a9cdb36e59da3d4fd2d8ea9ef0731eeee2502e946867685d2969a2673df9f41"
+    },
+    "semente_69/aleatorio.jsonl": {
+      "quantidade": 50,
+      "sha256": "ff395122cfc5125bae6f66b4cd4e3ccac7718ad2bd4a3aeac6d4faed2d8a6843"
+    },
+    "semente_69/diversidade.jsonl": {
+      "quantidade": 50,
+      "sha256": "16e29e3e8137550a4312c5f9bd0c997ad743a338cf68dedcdf869f0a39a516b1"
+    }
+  }
+}

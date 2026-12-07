@@ -1,0 +1,22 @@
+{
+  "particao_origem": "candidatos",
+  "conjunto_origem": "amostra do piloto",
+  "arquivo_origem": "amostra.jsonl",
+  "sha256_origem": "7ab381753ecc45ecb95204f0b5994f68db6e5e3e94444071c84f9d66e97be04f",
+  "semente": 42,
+  "metodo": "random.Random(semente).sample, após ordenar por id",
+  "quantidade": 10,
+  "ids": [
+    288,
+    228,
+    1249,
+    998,
+    4833,
+    272,
+    2069,
+    244,
+    1987,
+    4968
+  ],
+  "versao_manual": "0.2"
+}

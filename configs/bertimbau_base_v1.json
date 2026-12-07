@@ -1,0 +1,26 @@
+{
+  "versao": 1,
+  "modelo": "neuralmind/bert-base-portuguese-cased",
+  "revisao": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+  "limite_tokens_bloco": 512,
+  "formato_texto": "titulo + dois saltos de linha + definicao integral",
+  "prefixo": "",
+  "tratamento_longos": {
+    "divisao": "IDs de tokens contíguos, sem sobreposição ou descarte",
+    "tokens_conteudo_por_bloco": 510,
+    "tokens_especiais": "[CLS] + conteúdo + [SEP]",
+    "titulo": "somente no início da entrada",
+    "representacao_bloco": "última camada oculta na posição [CLS]",
+    "agregacao_servico": "média das representações dos blocos ponderada pela quantidade de tokens de conteúdo",
+    "classificacao": "dropout e camada linear com três logits após a agregação",
+    "unidade_perda": "serviço completo; não atribuir seus rótulos a cada bloco separadamente"
+  },
+  "criterios_na_ordem_das_labels": [
+    "termo_tecnico_sem_explicacao",
+    "sigla_sem_apresentacao_previa",
+    "inversao_ordem_direta"
+  ],
+  "ajuste_pesos": "fine-tuning do encoder e da camada de classificação",
+  "ambiente_alvo": "Google Colab com GPU, sujeito à disponibilidade",
+  "status": "modelo e pré-processamento definidos; hiperparâmetros e ensaio de treino no próximo incremento"
+}

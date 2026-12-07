@@ -1,0 +1,113 @@
+{
+  "configuracao": {
+    "versao": 1,
+    "modelo": "neuralmind/bert-base-portuguese-cased",
+    "revisao": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+    "limite_tokens_bloco": 512,
+    "formato_texto": "titulo + dois saltos de linha + definicao integral",
+    "prefixo": "",
+    "tratamento_longos": {
+      "divisao": "IDs de tokens contíguos, sem sobreposição ou descarte",
+      "tokens_conteudo_por_bloco": 510,
+      "tokens_especiais": "[CLS] + conteúdo + [SEP]",
+      "titulo": "somente no início da entrada",
+      "representacao_bloco": "última camada oculta na posição [CLS]",
+      "agregacao_servico": "média das representações dos blocos ponderada pela quantidade de tokens de conteúdo",
+      "classificacao": "dropout e camada linear com três logits após a agregação",
+      "unidade_perda": "serviço completo; não atribuir seus rótulos a cada bloco separadamente"
+    },
+    "criterios_na_ordem_das_labels": [
+      "termo_tecnico_sem_explicacao",
+      "sigla_sem_apresentacao_previa",
+      "inversao_ordem_direta"
+    ],
+    "ajuste_pesos": "fine-tuning do encoder e da camada de classificação",
+    "ambiente_alvo": "Google Colab com GPU, sujeito à disponibilidade",
+    "status": "modelo e pré-processamento definidos; hiperparâmetros e ensaio de treino no próximo incremento"
+  },
+  "configuracao_sha256": "8d957698343c170cb22f4dcfc683ffe52d502ba0a104beeea14767028e43ae52",
+  "manifesto_sha256": "3360ac4145d3f750f02f7c5086c42b408373a3aa9ae214b16b854fee3ab60d23",
+  "fontes_sha256": {
+    "validacao.jsonl": "32301af201fb1b496ca06ffa1a12fde800292bd9f13623864199e21e1d88d103",
+    "semente_67/aleatorio.jsonl": "69561e2f4bd2726294e6f6431e0dde6d4a3e72fb1d39a9f0c2a40a6537cda908",
+    "semente_67/diversidade.jsonl": "9c608fefac6a6ea60e881aceba70ce01efd63c1fb8e79bdcb0e77ed9afcbdc69",
+    "semente_42/aleatorio.jsonl": "92d9c4e16fe9546393c53c4d186c963fdfdc3f5e4aec65d2dbac89ac1ac2e8c7",
+    "semente_42/diversidade.jsonl": "5a9cdb36e59da3d4fd2d8ea9ef0731eeee2502e946867685d2969a2673df9f41",
+    "semente_69/aleatorio.jsonl": "ff395122cfc5125bae6f66b4cd4e3ccac7718ad2bd4a3aeac6d4faed2d8a6843",
+    "semente_69/diversidade.jsonl": "16e29e3e8137550a4312c5f9bd0c997ad743a338cf68dedcdf869f0a39a516b1"
+  },
+  "resumo": {
+    "validacao.jsonl": {
+      "quantidade_servicos": 200,
+      "acima_de_512": 5,
+      "total_blocos": 205,
+      "tokens_minimo": 29,
+      "tokens_maximo": 756,
+      "tokens_mediana": 116.5,
+      "tokens_media": 151.715
+    },
+    "semente_67/aleatorio.jsonl": {
+      "quantidade_servicos": 50,
+      "acima_de_512": 2,
+      "total_blocos": 52,
+      "tokens_minimo": 30,
+      "tokens_maximo": 742,
+      "tokens_mediana": 90.0,
+      "tokens_media": 153.34
+    },
+    "semente_67/diversidade.jsonl": {
+      "quantidade_servicos": 50,
+      "acima_de_512": 6,
+      "total_blocos": 56,
+      "tokens_minimo": 31,
+      "tokens_maximo": 787,
+      "tokens_mediana": 94.0,
+      "tokens_media": 188.12
+    },
+    "semente_42/aleatorio.jsonl": {
+      "quantidade_servicos": 50,
+      "acima_de_512": 1,
+      "total_blocos": 51,
+      "tokens_minimo": 23,
+      "tokens_maximo": 525,
+      "tokens_mediana": 113.0,
+      "tokens_media": 163.48
+    },
+    "semente_42/diversidade.jsonl": {
+      "quantidade_servicos": 50,
+      "acima_de_512": 5,
+      "total_blocos": 55,
+      "tokens_minimo": 31,
+      "tokens_maximo": 685,
+      "tokens_mediana": 86.0,
+      "tokens_media": 164.96
+    },
+    "semente_69/aleatorio.jsonl": {
+      "quantidade_servicos": 50,
+      "acima_de_512": 0,
+      "total_blocos": 50,
+      "tokens_minimo": 27,
+      "tokens_maximo": 470,
+      "tokens_mediana": 100.5,
+      "tokens_media": 141.12
+    },
+    "semente_69/diversidade.jsonl": {
+      "quantidade_servicos": 50,
+      "acima_de_512": 6,
+      "total_blocos": 56,
+      "tokens_minimo": 32,
+      "tokens_maximo": 661,
+      "tokens_mediana": 91.0,
+      "tokens_media": 177.28
+    }
+  },
+  "tokenizer": "BertTokenizer",
+  "versoes": {
+    "transformers": "5.26.0",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.6.0"
+  },
+  "pesos_baixados_por_esta_auditoria": false,
+  "treinamento_executado": false,
+  "teste_acessado": false
+}

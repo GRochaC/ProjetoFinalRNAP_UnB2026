@@ -1,0 +1,108 @@
+{
+  "data": "2026-12-07",
+  "versao_manual": "0.2",
+  "manual_sha256": "b404c62891b67843fb544cd3b63a8bd0b60d9adb408f34fef3a50864053903bc",
+  "anotador": "agente_ia",
+  "entrada_modelo": [
+    "titulo",
+    "definicao"
+  ],
+  "mapeamento_origem": {
+    "id": "id_exemplo",
+    "nome_servico": "titulo",
+    "o_que_e": "definicao"
+  },
+  "ordem": "ordem original de cada partição",
+  "contexto_classificacao": "somente título e definição integral",
+  "tempo_humano_medido": false,
+  "duracao_ia_registrada": false,
+  "uso_teste": "avaliação final comum às estratégias; não usar para ajuste de modelo, limiares ou regras",
+  "limitacoes": [
+    "Rótulos produzidos por IA; não equivalem a anotação humana independente.",
+    "Possível vazamento por textos quase duplicados entre páginas, conforme o pipeline.",
+    "Fichas pendentes impedem fechar os conjuntos para avaliação final; não excluir nem substituir silenciosamente."
+  ],
+  "verificacao": {
+    "particoes_disjuntas_por_id_url_texto_exato_normalizado": true,
+    "validacao": {
+      "origem": "data/particoes/validacao.jsonl",
+      "entrada_sha256": "a10a60e714745b9ca05a1386fca9d7bd700f64c507d6a099c949cf80f9f02254",
+      "saida": "data/anotacoes/validacao/anotacoes.jsonl",
+      "saida_sha256": "df59b6a8c14aafa9ab45bc69fc063aec713b83e3af0b8007053db35519968dbd",
+      "quantidade_examinada": 200,
+      "status": {
+        "concluida": 197,
+        "pendente_revisao": 3
+      },
+      "rotulos": {
+        "termo_tecnico_sem_explicacao": {
+          "positivos": 108,
+          "negativos": 92,
+          "nulos": 0
+        },
+        "sigla_sem_apresentacao_previa": {
+          "positivos": 143,
+          "negativos": 56,
+          "nulos": 1
+        },
+        "inversao_ordem_direta": {
+          "positivos": 26,
+          "negativos": 173,
+          "nulos": 1
+        }
+      },
+      "ids_pendentes": [
+        74,
+        2691,
+        1525
+      ],
+      "duvidas": {
+        "total": 7,
+        "resolvidas": 2,
+        "abertas_impeditivas": 3,
+        "abertas_nao_impeditivas": 2
+      }
+    },
+    "teste": {
+      "origem": "data/particoes/teste.jsonl",
+      "entrada_sha256": "650bbddd46eabca92b4cfb47ed57f0db1a20b217c7dd893f86a5a028bfff8ae3",
+      "saida": "data/anotacoes/teste/anotacoes.jsonl",
+      "saida_sha256": "c77cab5ce42bb2c8e73350831940034468a7583f69aa01b9f8c0ea1f1fef7c94",
+      "quantidade_examinada": 200,
+      "status": {
+        "concluida": 195,
+        "pendente_revisao": 5
+      },
+      "rotulos": {
+        "termo_tecnico_sem_explicacao": {
+          "positivos": 112,
+          "negativos": 88,
+          "nulos": 0
+        },
+        "sigla_sem_apresentacao_previa": {
+          "positivos": 138,
+          "negativos": 60,
+          "nulos": 2
+        },
+        "inversao_ordem_direta": {
+          "positivos": 23,
+          "negativos": 175,
+          "nulos": 2
+        }
+      },
+      "ids_pendentes": [
+        4676,
+        3600,
+        3328,
+        3300,
+        4770
+      ],
+      "duvidas": {
+        "total": 5,
+        "resolvidas": 0,
+        "abertas_impeditivas": 5,
+        "abertas_nao_impeditivas": 0
+      }
+    }
+  }
+}

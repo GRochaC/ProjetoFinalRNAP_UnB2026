@@ -1,0 +1,31 @@
+{
+  "particao_origem": "candidatos",
+  "arquivo_origem": "candidatos.jsonl",
+  "sha256_origem": "fdee5e0d07f013c212015e6cfada50cd97f501988d53abbb0e53a20e972ff2f2",
+  "semente": 42,
+  "metodo": "random.Random(semente).sample, após ordenar por id",
+  "quantidade": 20,
+  "ids": [
+    998,
+    228,
+    2445,
+    2179,
+    1987,
+    1249,
+    921,
+    4833,
+    783,
+    5224,
+    3742,
+    288,
+    272,
+    841,
+    1947,
+    2069,
+    4477,
+    5332,
+    244,
+    4968
+  ],
+  "versao_manual": "0.1"
+}
