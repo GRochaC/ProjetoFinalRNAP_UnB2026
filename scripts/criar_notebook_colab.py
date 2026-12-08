@@ -25,9 +25,19 @@ O pacote contém treino e validação. O teste fica para uma etapa posterior.
 Antes de começar: **Ambiente de execução → Alterar tipo de ambiente de execução → GPU**.
 Este notebook baixa os pesos do modelo e usa seu Google Drive para persistir
 checkpoints. A montagem do Drive pedirá autorização na interface do Google.
-Os seis melhores modelos ocupam aproximadamente 2,6 GB; os checkpoints de
-retomada também incluem otimizadores e podem elevar o total para cerca de 11 GB.
-Confira o espaço disponível no Drive.
+**AVISO DE ARMAZENAMENTO:** confira o espaço livre na sua conta pela interface do
+Google Drive antes de começar. Reserve **pelo menos 25 GB livres para esta nova
+série**, além de arquivos e treinamentos já existentes. Os seis melhores modelos
+ocupam cerca de 2,6 GB; cada checkpoint completo de retomada ocupa cerca de
+1,3 GB. A política de snapshots abaixo pode ocupar cerca de 15 GB ao final,
+com pico próximo de 19 GB, antes da exportação opcional dos modelos (mais 2,6 GB).
+As estimativas não incluem outras pastas, cópias com falha ou itens na lixeira.
+Disco do Drive, disco local e memória RAM/GPU são recursos diferentes; o espaço
+livre informado pelo sistema de arquivos montado não confirma a cota da conta.
+
+Esta versão é para **novos treinamentos**. Não substitua o pacote, a pasta ou o
+notebook da avaliação de teste que já estiver executando. O experimento anterior
+permanece em `bertimbau_v1`; esta versão usa uma pasta nova, `bertimbau_v2`.
 
 ## 1. Instalar a biblioteca de modelos
 O PyTorch com CUDA do Colab é preservado. Se já importou Transformers nesta sessão,
@@ -57,7 +67,7 @@ print('GPU:', torch.cuda.get_device_name(0))
 print('Memória GPU (GB):', round(torch.cuda.get_device_properties(0).total_memory / 1e9, 2))
 """)
     markdown("""## 3. Enviar o pacote do projeto
-Selecione somente **rnap_colab_v1.zip**, fornecido junto com este notebook.
+Selecione somente **rnap_colab_v2.zip**, fornecido junto com este notebook.
 O código confere os hashes antes de extrair os arquivos. Em uma sessão nova,
 envie o mesmo pacote para retomar treinamentos existentes.
 """)
@@ -70,9 +80,9 @@ import json
 import zipfile
 
 upload = files.upload()
-assert len(upload) == 1, 'Envie somente rnap_colab_v1.zip.'
+assert len(upload) == 1, 'Envie somente rnap_colab_v2.zip.'
 nome_upload, bytes_pacote = next(iter(upload.items()))
-RAIZ = Path('/content/rnap_projeto')
+RAIZ = Path('/content/rnap_projeto_v2')
 RAIZ.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(io.BytesIO(bytes_pacote)) as z:
     manifesto = json.loads(z.read('pacote_manifesto.json'))
@@ -90,14 +100,20 @@ print('Pacote validado:', PACOTE_SHA)
 os.chdir(RAIZ)
 """)
     markdown("""## 4. Persistir no Google Drive
-Os resultados serão gravados em `Meu Drive/RNAP_trabalho2/bertimbau_v1`.
+Os resultados serão gravados em `Meu Drive/RNAP_trabalho2/bertimbau_v2`.
 Se mudar código ou configuração, use outra pasta para uma nova série experimental.
 Não troque configurações entre as duas estratégias.
+
+**Confira agora a cota real na interface do Drive: recomenda-se 25 GB livres.**
+Se não houver espaço, libere-o ou aumente a cota antes de iniciar. O código mantém
+duas épocas verificadas durante o treino e uma após concluir, além dos resultados
+finais. Isso permite recuperar a versão anterior se uma cópia falhar.
 """)
     codigo("""
 from google.colab import drive
 drive.mount('/content/drive')
-RESULTADOS = Path('/content/drive/MyDrive/RNAP_trabalho2/bertimbau_v1')
+RESULTADOS = Path('/content/drive/MyDrive/RNAP_trabalho2/bertimbau_v2')
+TRABALHO = Path('/content/rnap_trabalho_v2')
 RESULTADOS.mkdir(parents=True, exist_ok=True)
 origem = RESULTADOS / 'pacote_origem.zip'
 if origem.exists():
@@ -105,6 +121,8 @@ if origem.exists():
 else:
     origem.write_bytes(bytes_pacote)
 print('Resultados persistidos em:', RESULTADOS)
+print('AVISO: confira na interface do Drive pelo menos 25 GB livres para esta série.')
+print('Treinamento e escritas atômicas ocorrerão no disco local:', TRABALHO)
 """)
     markdown("""## 5. Conferir a configuração fixada
 50 serviços por treino; validação comum com 200. BERTimbau completo será ajustado,
@@ -123,15 +141,29 @@ modelo_config = json.loads((RAIZ / config['modelo_config']).read_text())
 print(json.dumps({'modelo': modelo_config, 'treinamento': config}, ensure_ascii=False, indent=2))
 
 def rodar(semente, estrategia, modo):
-    comando = [sys.executable, '-m', 'scripts.treinar_avaliador', '--saida', str(RESULTADOS),
-               '--semente', str(semente), '--estrategia', estrategia, '--modo', modo, '--retomar']
-    subprocess.run(comando, cwd=RAIZ, check=True)
+    comando = [sys.executable, '-m', 'scripts.treinar_colab_seguro', '--resultados', str(RESULTADOS),
+               '--local', str(TRABALHO), '--semente', str(semente), '--estrategia', estrategia, '--modo', modo]
+    with subprocess.Popen(comando, cwd=RAIZ, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, text=True, bufsize=1) as processo:
+        for linha in processo.stdout:
+            print(linha, end='', flush=True)
+        retorno = processo.wait()
+    if retorno:
+        raise RuntimeError('Execução interrompida. Leia o erro acima e preserve a sessão e o disco local; repita após corrigir a causa.')
 """)
     markdown("""## 6. Executar o ensaio curto
 Esta célula baixa o BERTimbau na primeira execução. O ensaio fica em `ensaio/`,
 separado dos treinamentos principais; seus pesos nunca serão reutilizados neles.
-Se a sessão cair, execute novamente as células anteriores e esta: o código retoma
-o último fim de época salvo. Se a GPU ou as versões mudarem, a retomada será
+Os checkpoints são escritos no disco local. Ao fim de cada época, uma cópia
+versionada é enviada ao Drive e lida novamente para conferir seus hashes; o
+marcador de snapshot é escrito por último. Uma falha não substitui a cópia anterior.
+Após três tentativas sem sucesso, a execução para e preserva os arquivos locais:
+**não encerre a sessão nesse caso**. Corrija espaço/conexão e repita a célula.
+
+Se a sessão cair, execute novamente as células anteriores e esta: o código restaura
+o snapshot íntegro mais recente do Drive (ou o anterior se houver corrupção).
+O trabalho após a última sincronização confirmada poderá precisar ser refeito.
+Se a GPU ou as versões mudarem, a retomada será
 recusada para evitar misturar ambientes; nesse caso, faça uma nova série em outra pasta.
 """)
     codigo("""
@@ -145,7 +177,8 @@ print('O tempo acima não inclui download e carregamento do modelo.')
     markdown("""## 7. Executar os seis treinamentos
 **Continue somente se o ensaio terminou sem erros e os checkpoints apareceram no Drive.**
 É possível executar os pares em sessões separadas. A célula pula execuções já
-concluídas e retoma as interrompidas a partir do último fim de época salvo.
+concluídas e retoma as interrompidas a partir do último snapshot íntegro do Drive
+ou do progresso local, se a sessão continuar ativa.
 A época interrompida será refeita. Não use os pesos do ensaio para inicialização.
 
 Os pares usam sementes de treinamento 67, 42 e 69, respectivamente. Cada
@@ -158,7 +191,7 @@ for semente in (67, 42, 69):
     for estrategia in ('aleatorio', 'diversidade'):
         print(f'Iniciando {semente} / {estrategia}', flush=True)
         rodar(semente, estrategia, 'principal')
-print('Os seis treinamentos terminaram.')
+print('Os seis treinamentos terminaram e seus resultados foram conferidos no Drive.')
 """)
     markdown("""## 8. Conferir as conclusões e baixar os resultados leves
 Baixe **resultados_colab.zip** e coloque-o no projeto local em `data/retorno_colab/`.
@@ -188,7 +221,9 @@ files.download(str(ZIP_LEVE))
 O arquivo é grande, cerca de 2,6 GB. Para continuar a análise das curvas e métricas
 locais, o ZIP leve basta. Para executar os modelos localmente, traga também este
 arquivo. Os checkpoints de retomada `ultimo.pt` permanecem no Drive; não são
-incluídos na exportação. Se a transferência pelo navegador falhar, baixe o arquivo
+incluídos na exportação; ficam dentro de `_snapshots/`, com retenção limitada.
+**Confira mais 2,6 GB livres antes de criar este ZIP opcional.**
+Se a transferência pelo navegador falhar, baixe o arquivo
 diretamente pela interface do Google Drive.
 
 Não apague os checkpoints antes de concluirmos a avaliação no teste, que também

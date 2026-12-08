@@ -62,6 +62,7 @@ def verificar(pacote, raiz=RAIZ_PROJETO):
         exigir(set(exportacao["concluidas"]) == set(bases) and not exportacao["faltantes"], "Execuções faltantes")
         exigir(exportacao["teste_avaliado"] is False, "Pacote já contém avaliação de teste")
         esperados = {f"{b}/{a}" for b in bases for a in LEVE}
+        esperados.update(f"{b}/salvamento.json" for b in bases if f"{b}/salvamento.json" in z.namelist())
         exigir(set(exportacao["arquivos_sha256"]) == esperados, "Lista de arquivos divergente")
         exigir(set(z.namelist()) == esperados | {"exportacao_manifesto.json"}, "Arquivos extras/ausentes")
         for nome, digest in exportacao["arquivos_sha256"].items():

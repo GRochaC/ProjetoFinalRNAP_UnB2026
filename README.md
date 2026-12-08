@@ -7,8 +7,10 @@ Projeto de comparação entre seleção aleatória e seleção por diversidade s
 - Corpus com 5.339 serviços: 4.939 candidatos, 200 exemplos de validação e 200 de teste.
 - Seleções concluídas: 50 exemplos por estratégia para cada semente (67, 42 e 69), com 241 serviços únicos na união.
 - Anotações, conjuntos de treinamento e auditoria de tokenização disponíveis.
-- Notebook e scripts preparados para um ensaio em GPU e seis treinamentos no Colab. Os resultados dessas execuções ainda não estão disponíveis neste projeto.
-- A avaliação final no teste permanece como etapa posterior; o notebook atual usa apenas treino e validação.
+- Seis treinamentos concluídos e retorno leve conferido em `data/retorno_colab/`.
+- Avaliação final no teste concluída e conferida: macro-F1 médio de 0,6227 (aleatório) e 0,6550 (diversidade).
+- Etapa 8 consolidada no escopo básico: [interpretação, exemplos, custos e limitações](docs/interpretacao_resultados.md), sem revisão exaustiva dos erros.
+- Para futuros treinamentos, o notebook usa salvamento local e snapshots verificados no Drive, em uma pasta v2 separada do experimento atual.
 
 Os três critérios são termo técnico sem explicação, sigla sem apresentação prévia e inversão da ordem direta, conforme o [manual de anotação 0.2](docs/manual_anotacao.md). Os rótulos foram produzidos por IA, com adjudicações humanas documentadas; não constituem uma avaliação humana independente.
 
@@ -250,7 +252,7 @@ python3 -m unittest discover -s tests -p 'test_auditar_tokenizacao.py'
 Abra `notebooks/treinar_colab.ipynb` no Google Colab usando **Arquivo → Fazer upload
 de notebook**. Selecione uma GPU e siga as células na ordem.
 
-O pacote de entrada é `dist/rnap_colab_v1.zip`; envie esse arquivo
+Para **novos treinamentos**, o pacote de entrada é `dist/rnap_colab_v2.zip`; envie esse arquivo
 quando a célula de upload pedir. A pasta `dist/` é ignorada pelo Git, portanto
 gere o pacote localmente após clonar o repositório. Ele contém apenas código necessário,
 configurações, os seis treinos e a validação comum. Não inclui cache, credenciais,
@@ -264,7 +266,7 @@ python -m scripts.empacotar_colab
 ```
 
 O empacotador recusa sobrescrever uma saída existente. Para criar outra versão,
-use `--saida /tmp/rnap_colab_v1.zip`. Se alterar deliberadamente o gerador do
+use `--saida /tmp/rnap_colab_v2.zip`. Se alterar deliberadamente o gerador do
 notebook, atualize também o notebook versionado com
 `python -m scripts.criar_notebook_colab`.
 
@@ -300,15 +302,44 @@ nos três pares; não isola separadamente cada fonte de variabilidade.
 A célula 6 executa uma época em oito exemplos de treino e oito de validação,
 separada em `ensaio/`. Ela verifica a viabilidade na GPU e não fornece resultados
 experimentais. A célula 7 executa os seis treinamentos completos em `principal/`.
-Os resultados ficam no Drive em `RNAP_trabalho2/bertimbau_v1/`; o notebook guarda
+Os novos resultados ficam no Drive em `RNAP_trabalho2/bertimbau_v2/`; o notebook guarda
 também o ZIP de origem para conferir a identidade do código nas sessões futuras.
+O ZIP v1, os seis modelos já treinados em `bertimbau_v1/` e o notebook de teste
+da execução atual são preservados. Não é necessário trocar de pacote ou repetir
+treinamentos para usar a melhoria em uma série futura. Para avaliar uma nova
+série v2, ajuste a pasta de treinamentos no notebook de teste; a avaliação em
+andamento continua lendo a v1.
 
-Cada execução grava `melhor.pt`, `ultimo.pt`, `execucao.json`, `ambiente.json`,
-`pip_freeze.txt`, `historico.json`, `limiares.json`, `previsoes_validacao.jsonl` e
-`concluida.json`. `ultimo.pt` inclui otimizador, scheduler e geradores aleatórios.
-A retomada usa o último fim de época persistido; uma época interrompida é refeita.
-O marcador de conclusão só é gravado após a calibração e a exportação das
-previsões de validação. Execuções concluídas são puladas com `--retomar`.
+`scripts/treinar_colab_seguro.py` executa o loop original no disco local
+(`/content/rnap_trabalho_v2`). Ao concluir cada época, copia `ultimo.pt`,
+`melhor.pt`, o histórico e os metadados para um novo diretório em `_snapshots/`
+no Drive. Cada cópia é lida novamente e conferida por SHA-256; `snapshot.json`
+é escrito por último, confirmando que o conjunto pode ser restaurado. O Drive
+não recebe renomeações de checkpoints temporários. A escrita atômica por rename
+continua sendo usada apenas no disco local.
+
+Durante o treino, são mantidos dois snapshots; após publicação final conferida,
+fica um snapshot completo de retomada, além do melhor modelo e arquivos leves
+nos caminhos usuais. Cópias parciais não são restauradas. Na sessão seguinte,
+é escolhido o snapshot íntegro mais recente; se estiver corrompido, tenta-se o
+anterior. Se houver snapshots registrados e nenhum íntegro, a execução falha
+explicitamente em vez de descartar o progresso e começar do zero.
+
+A sincronização tenta novamente até três vezes. Se continuar falhando, a execução
+para com os arquivos locais preservados: **mantenha a sessão aberta**, corrija
+espaço/conexão e repita a célula. Se a máquina virtual for perdida, só o trabalho
+posterior ao último snapshot confirmado precisará ser refeito. O resultado final
+é publicado com hashes e marcador `publicacao.json`; `salvamento.json` registra
+a política e os hashes do código de persistência e acompanha a exportação leve.
+
+**AVISO DE ARMAZENAMENTO:** confira a cota real pela interface do Google Drive
+antes de começar. Reserve **pelo menos 25 GB livres para a nova série**, além
+dos arquivos existentes: aproximadamente 15 GB persistidos ao final e pico perto
+de 19 GB durante sincronizações, mais cerca de 2,6 GB se exportar os modelos.
+São estimativas para os seis treinamentos e o ensaio; cópias com falha, lixeira
+e outros arquivos podem aumentar o consumo. A informação de disco do Drive
+montado não confirma a cota real da conta. O fluxo exige também pelo menos 8 GB
+livres no disco local antes de cada execução. Espaço em disco não é RAM ou VRAM.
 
 Na retomada, mudanças de configuração, arquivos, versões, dispositivo ou modelo
 da GPU são recusadas: nesse caso, use outra pasta para uma nova série. O controle
@@ -333,6 +364,7 @@ BERTimbau completo em GPU, ainda não executado neste ambiente.
 ```bash
 .venv/bin/python -m unittest discover -s tests -p 'test_treinar_avaliador.py'
 .venv/bin/python -m unittest discover -s tests -p 'test_pacote_colab.py'
+.venv/bin/python -m unittest discover -s tests -p 'test_persistir_checkpoints.py'
 ```
 
 ## Avaliação final no teste — etapa 7
@@ -357,7 +389,13 @@ O segundo comando gera `dist/rnap_teste_colab_v1.zip` e o notebook
 os seis treinamentos e conferir localmente o ZIP leve da etapa 6. Envie o
 **pacote de teste**, separado do pacote de treinamento. Ele usa outra pasta em
 `/content/`, lê os checkpoints do Drive em `RNAP_trabalho2/bertimbau_v1/` e salva
-a avaliação em `RNAP_trabalho2/teste_v1/`. Não é necessário baixar os modelos.
+a avaliação em `RNAP_trabalho2/teste_cpu_v1/` por padrão. Se a cota de GPU estiver
+esgotada, selecione **Nenhum** como acelerador no Colab e mantenha
+`USAR_GPU = False` na primeira célula. O notebook passa `--cpu` ao avaliador e
+usa os mesmos checkpoints e limiares. A inferência será mais lenta; o tempo
+depende da CPU alocada. Para GPU, altere `USAR_GPU = True`; a saída será
+`RNAP_trabalho2/teste_v1/`. Use o mesmo dispositivo nas seis avaliações e
+registre eventuais diferenças numéricas entre CPU e GPU. Não é necessário baixar os modelos.
 Não execute a avaliação enquanto a célula de treinamento estiver rodando.
 
 O notebook primeiro confere as seis conclusões, hashes dos checkpoints,
@@ -438,6 +476,7 @@ Não executam os seis treinamentos completos do experimento.
 - [Relatório da revisão humana posterior](docs/relatorio_revisao_humana_pos.md)
 - [Relatório de anotação do treinamento](docs/relatorio_anotacao_treinamento.md)
 - [Relatório de anotação da avaliação](docs/relatorio_anotacao_avaliacao.md)
+- [Interpretação dos resultados — etapa 8](docs/interpretacao_resultados.md)
 - [Resumo do artigo](docs/resumo_HTTDE.md)
 - [Relatório principal — fonte LaTeX](docs/relatorios/relatorio.tex)
 - [Relatório principal — PDF](docs/relatorios/relatorio.pdf)

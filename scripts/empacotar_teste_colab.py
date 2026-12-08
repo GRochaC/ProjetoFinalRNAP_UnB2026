@@ -53,15 +53,19 @@ def criar_notebook(destino):
 
 Use este notebook **depois de terminar os seis treinamentos e conferir o ZIP leve
 da etapa 6 no projeto local**. Pode usar a mesma sessão, após a célula de treino
-terminar, ou uma nova sessão com GPU. Não execute em paralelo ao treinamento.
+terminar, ou uma nova sessão com CPU. Não execute em paralelo ao treinamento.
 
 Este pacote é separado: usa `/content/rnap_avaliacao` e não substitui a pasta do
 treinamento nem seus checkpoints. As três repetições já são as sementes 67, 42 e 69.
 Não selecionar novos checkpoints ou ajustar limiares após examinar o teste.
 
 ## 1. Preparar o ambiente
-Em sessão nova, selecione GPU no menu do Colab. Os comandos de avaliação rodam
-em processos novos, usando os arquivos do pacote abaixo.
+No menu **Ambiente de execução → Alterar tipo de ambiente de execução**, selecione
+**Nenhum** em acelerador de hardware. Este notebook usa CPU por padrão, inclusive
+quando a cota de GPU estiver esgotada. Os modelos serão lidos diretamente do Drive.
+A inferência em CPU será mais lenta; o tempo será registrado por execução.
+Os comandos de avaliação rodam em processos novos, usando os arquivos do pacote.
+Para usar GPU quando disponível, altere `USAR_GPU` para `True` antes de começar.
 """)
     code("""
 import os
@@ -76,8 +80,11 @@ subprocess.run([sys.executable, '-m', 'pip', 'install', 'transformers==5.26.0'],
 import torch
 from packaging.version import Version
 assert Version(torch.__version__.split('+')[0]) >= Version('2.6')
-assert torch.cuda.is_available(), 'Selecione GPU no Colab.'
-print(torch.__version__, torch.cuda.get_device_name(0))
+USAR_GPU = False
+if USAR_GPU:
+    assert torch.cuda.is_available(), 'GPU indisponível; mantenha USAR_GPU = False para CPU.'
+print('PyTorch:', torch.__version__)
+print('Dispositivo:', torch.cuda.get_device_name(0) if USAR_GPU else 'CPU')
 """)
     md("## 2. Enviar `rnap_teste_colab_v1.zip`\nO pacote inclui o teste congelado e o código; os modelos serão lidos do Drive.")
     code("""
@@ -114,8 +121,10 @@ inferência no teste. Se houver divergência, traga a mensagem ao projeto local.
 from google.colab import drive
 drive.mount('/content/drive')
 TREINAMENTOS = Path('/content/drive/MyDrive/RNAP_trabalho2/bertimbau_v1')
-AVALIACAO = Path('/content/drive/MyDrive/RNAP_trabalho2/teste_v1')
+AVALIACAO = Path('/content/drive/MyDrive/RNAP_trabalho2') / ('teste_v1' if USAR_GPU else 'teste_cpu_v1')
 comando = [sys.executable, '-m', 'scripts.avaliar_teste', '--resultados', str(TREINAMENTOS)]
+if not USAR_GPU:
+    comando.append('--cpu')
 subprocess.run(comando + ['--conferir'], cwd=RAIZ_AVALIACAO, check=True)
 """)
     md("""## 4. Avaliar os seis modelos
@@ -123,7 +132,11 @@ Execute depois de conferir os resultados de validação e encerrar as escolhas d
 etapa 6. Os limiares salvos serão aplicados sem alteração. O processamento de
 textos longos é o mesmo do treinamento, sem truncamento nem sobreposição.
 
-A saída fica em `Meu Drive/RNAP_trabalho2/teste_v1`. Uma interrupção permite
+A saída em CPU fica em `Meu Drive/RNAP_trabalho2/teste_cpu_v1` (em GPU,
+`teste_v1`). Use o mesmo dispositivo nas seis avaliações. Os modelos e limiares
+treinados em GPU são preservados; CPU/GPU podem produzir pequenas diferenças
+numéricas. O dispositivo e as versões ficam registrados no protocolo.
+Uma interrupção permite
 reexecutar esta célula: resultados completos são reutilizados somente quando o
 protocolo permanece igual. Nenhum checkpoint de treinamento é alterado.
 """)
@@ -160,7 +173,7 @@ files.download(str(ZIP_TESTE))
 """)
     notebook = {"cells": cells, "metadata": {"colab": {"name": "avaliar_teste_colab.ipynb"},
                 "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-                "language_info": {"name": "python"}, "accelerator": "GPU"}, "nbformat": 4, "nbformat_minor": 4}
+                "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 4}
     destino = Path(destino)
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(notebook, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

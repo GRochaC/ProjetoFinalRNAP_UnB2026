@@ -1,0 +1,426 @@
+{
+  "verificacao": "aprovada",
+  "arquivo": "data/retorno_colab/resultados_teste_20261207T214833575891Z.zip",
+  "sha256_zip": "120d070316c828f580f2bcbe2a269da8f48682d3b11e6235939cca565019c989",
+  "quantidade_arquivos": 16,
+  "quantidade_execucoes": 6,
+  "servicos_por_execucao": 200,
+  "previsoes_conferidas": 1200,
+  "dispositivo": "cpu",
+  "versoes": {
+    "torch": "2.14.1+cpu",
+    "transformers": "5.26.0",
+    "numpy": "2.4.6",
+    "tokenizers": "0.23.3",
+    "huggingface-hub": "2.6.0"
+  },
+  "python": "3.13.18",
+  "criterios": [
+    "termo_tecnico_sem_explicacao",
+    "sigla_sem_apresentacao_previa",
+    "inversao_ordem_direta"
+  ],
+  "comparacao_recalculada": {
+    "metrica_principal": "macro_f1 entre os três critérios",
+    "pares": [
+      {
+        "semente": 67,
+        "aleatorio": 0.6470219435736677,
+        "diversidade": 0.6237459479453049,
+        "delta_macro_f1": -0.0232759956283628
+      },
+      {
+        "semente": 42,
+        "aleatorio": 0.5779227227352787,
+        "diversidade": 0.6768086544962811,
+        "delta_macro_f1": 0.09888593176100247
+      },
+      {
+        "semente": 69,
+        "aleatorio": 0.6432520862665191,
+        "diversidade": 0.6643326349288335,
+        "delta_macro_f1": 0.021080548662314458
+      }
+    ],
+    "por_estrategia": {
+      "aleatorio": {
+        "media": 0.6227322508584885,
+        "desvio_padrao_amostral": 0.03885194092960626,
+        "minimo": 0.5779227227352787,
+        "maximo": 0.6470219435736677
+      },
+      "diversidade": {
+        "media": 0.6549624124568065,
+        "desvio_padrao_amostral": 0.0277446122429241,
+        "minimo": 0.6237459479453049,
+        "maximo": 0.6768086544962811
+      }
+    },
+    "delta_diversidade_menos_aleatorio": {
+      "media": 0.03223016159831804,
+      "desvio_padrao_amostral": 0.06183946577500619,
+      "minimo": -0.0232759956283628,
+      "maximo": 0.09888593176100247
+    },
+    "intervalo_confianca": null,
+    "nota": "Três pares: análise descritiva da variação entre sementes; sem inferência de significância ou IC.",
+    "custos": "Tempos de treino são do loop treino/validação; não incluem toda a sessão. Tempos humanos de anotação não disponíveis."
+  },
+  "resultados": [
+    {
+      "semente": 67,
+      "estrategia": "aleatorio",
+      "quantidade": 200,
+      "criterios": [
+        "termo_tecnico_sem_explicacao",
+        "sigla_sem_apresentacao_previa",
+        "inversao_ordem_direta"
+      ],
+      "limiares_validacao": [
+        0.3,
+        0.4,
+        0.35
+      ],
+      "checkpoint_sha256": "099fe20ec9cdec9efe7f52fbcf2e904210c1fa9e84b462de867755e62328dd55",
+      "epoca_escolhida": 11,
+      "metricas": {
+        "macro_f1": 0.6470219435736677,
+        "por_criterio_na_ordem_config": [
+          {
+            "precisao": 0.5955056179775281,
+            "revocacao": 0.9464285714285714,
+            "f1": 0.7310344827586207,
+            "tp": 106,
+            "fp": 72,
+            "fn": 6,
+            "suporte_positivo": 112
+          },
+          {
+            "precisao": 0.7541899441340782,
+            "revocacao": 0.9642857142857143,
+            "f1": 0.8463949843260188,
+            "tp": 135,
+            "fp": 44,
+            "fn": 5,
+            "suporte_positivo": 140
+          },
+          {
+            "precisao": 0.4,
+            "revocacao": 0.3333333333333333,
+            "f1": 0.36363636363636365,
+            "tp": 8,
+            "fp": 12,
+            "fn": 16,
+            "suporte_positivo": 24
+          }
+        ]
+      },
+      "loss_teste": 0.47594031155109406,
+      "tempo_inferencia_segundos": 161.97571253599995,
+      "tempo_treino_validacao_segundos": 380.65880798399996,
+      "servicos_multiplos_blocos": 1,
+      "maximo_blocos": 2,
+      "previsoes_sha256": "cbe23d0fd36a0a68ed857ba4c5ec93c67ea000abc1b8a1e6c4f38a0a50716204",
+      "ajuste_no_teste": false
+    },
+    {
+      "semente": 67,
+      "estrategia": "diversidade",
+      "quantidade": 200,
+      "criterios": [
+        "termo_tecnico_sem_explicacao",
+        "sigla_sem_apresentacao_previa",
+        "inversao_ordem_direta"
+      ],
+      "limiares_validacao": [
+        0.5,
+        0.65,
+        0.2
+      ],
+      "checkpoint_sha256": "896d78475fa23a2455e43cf6a46a45d3ce85e02b3906085ddc4e6233ae5f4b73",
+      "epoca_escolhida": 8,
+      "metricas": {
+        "macro_f1": 0.6237459479453049,
+        "por_criterio_na_ordem_config": [
+          {
+            "precisao": 0.7477477477477478,
+            "revocacao": 0.7410714285714286,
+            "f1": 0.7443946188340808,
+            "tp": 83,
+            "fp": 28,
+            "fn": 29,
+            "suporte_positivo": 112
+          },
+          {
+            "precisao": 0.7175141242937854,
+            "revocacao": 0.9071428571428571,
+            "f1": 0.8012618296529969,
+            "tp": 127,
+            "fp": 50,
+            "fn": 13,
+            "suporte_positivo": 140
+          },
+          {
+            "precisao": 0.3684210526315789,
+            "revocacao": 0.2916666666666667,
+            "f1": 0.32558139534883723,
+            "tp": 7,
+            "fp": 12,
+            "fn": 17,
+            "suporte_positivo": 24
+          }
+        ]
+      },
+      "loss_teste": 0.5014866277575493,
+      "tempo_inferencia_segundos": 157.547274572,
+      "tempo_treino_validacao_segundos": 509.16990378900005,
+      "servicos_multiplos_blocos": 1,
+      "maximo_blocos": 2,
+      "previsoes_sha256": "605094ed14b6729cb588bf51e7ea2ee90f232ace7d1cf4fad19242d6a803cf97",
+      "ajuste_no_teste": false
+    },
+    {
+      "semente": 42,
+      "estrategia": "aleatorio",
+      "quantidade": 200,
+      "criterios": [
+        "termo_tecnico_sem_explicacao",
+        "sigla_sem_apresentacao_previa",
+        "inversao_ordem_direta"
+      ],
+      "limiares_validacao": [
+        0.45,
+        0.65,
+        0.3
+      ],
+      "checkpoint_sha256": "3d60df2f9f7dab1b32790d6883ae8340a581200c35010d5c571ea264657d2d79",
+      "epoca_escolhida": 8,
+      "metricas": {
+        "macro_f1": 0.5779227227352787,
+        "por_criterio_na_ordem_config": [
+          {
+            "precisao": 0.6612903225806451,
+            "revocacao": 0.7321428571428571,
+            "f1": 0.6949152542372882,
+            "tp": 82,
+            "fp": 42,
+            "fn": 30,
+            "suporte_positivo": 112
+          },
+          {
+            "precisao": 0.7307692307692307,
+            "revocacao": 0.95,
+            "f1": 0.8260869565217391,
+            "tp": 133,
+            "fp": 49,
+            "fn": 7,
+            "suporte_positivo": 140
+          },
+          {
+            "precisao": 0.21739130434782608,
+            "revocacao": 0.20833333333333334,
+            "f1": 0.2127659574468085,
+            "tp": 5,
+            "fp": 18,
+            "fn": 19,
+            "suporte_positivo": 24
+          }
+        ]
+      },
+      "loss_teste": 0.5190065661072731,
+      "tempo_inferencia_segundos": 161.30687702599994,
+      "tempo_treino_validacao_segundos": 3197.6042796969996,
+      "servicos_multiplos_blocos": 1,
+      "maximo_blocos": 2,
+      "previsoes_sha256": "b12b7cf88d2b6150143dae0e354851a5f967674f2bce7a18d8e9860ce3b6e0b9",
+      "ajuste_no_teste": false
+    },
+    {
+      "semente": 42,
+      "estrategia": "diversidade",
+      "quantidade": 200,
+      "criterios": [
+        "termo_tecnico_sem_explicacao",
+        "sigla_sem_apresentacao_previa",
+        "inversao_ordem_direta"
+      ],
+      "limiares_validacao": [
+        0.5,
+        0.5,
+        0.2
+      ],
+      "checkpoint_sha256": "46789b13df919449116722de44ae60d0d844c81795824441700175af677d433d",
+      "epoca_escolhida": 8,
+      "metricas": {
+        "macro_f1": 0.6768086544962811,
+        "por_criterio_na_ordem_config": [
+          {
+            "precisao": 0.7333333333333333,
+            "revocacao": 0.7857142857142857,
+            "f1": 0.7586206896551724,
+            "tp": 88,
+            "fp": 32,
+            "fn": 24,
+            "suporte_positivo": 112
+          },
+          {
+            "precisao": 0.7,
+            "revocacao": 1.0,
+            "f1": 0.8235294117647058,
+            "tp": 140,
+            "fp": 60,
+            "fn": 0,
+            "suporte_positivo": 140
+          },
+          {
+            "precisao": 0.38235294117647056,
+            "revocacao": 0.5416666666666666,
+            "f1": 0.4482758620689655,
+            "tp": 13,
+            "fp": 21,
+            "fn": 11,
+            "suporte_positivo": 24
+          }
+        ]
+      },
+      "loss_teste": 0.5376828527450561,
+      "tempo_inferencia_segundos": 165.1485205030001,
+      "tempo_treino_validacao_segundos": 5127.442278492999,
+      "servicos_multiplos_blocos": 1,
+      "maximo_blocos": 2,
+      "previsoes_sha256": "dfbc7f4e3929a267fdd8c0b81778d4a74173e9614caf842750917dd85d74546d",
+      "ajuste_no_teste": false
+    },
+    {
+      "semente": 69,
+      "estrategia": "aleatorio",
+      "quantidade": 200,
+      "criterios": [
+        "termo_tecnico_sem_explicacao",
+        "sigla_sem_apresentacao_previa",
+        "inversao_ordem_direta"
+      ],
+      "limiares_validacao": [
+        0.25,
+        0.7,
+        0.15
+      ],
+      "checkpoint_sha256": "f17655abe03f3885270f11eb28784dcad7af2feaf5412caea8248b8006c35def",
+      "epoca_escolhida": 7,
+      "metricas": {
+        "macro_f1": 0.6432520862665191,
+        "por_criterio_na_ordem_config": [
+          {
+            "precisao": 0.5628140703517588,
+            "revocacao": 1.0,
+            "f1": 0.7202572347266881,
+            "tp": 112,
+            "fp": 87,
+            "fn": 0,
+            "suporte_positivo": 112
+          },
+          {
+            "precisao": 0.7415730337078652,
+            "revocacao": 0.9428571428571428,
+            "f1": 0.8301886792452831,
+            "tp": 132,
+            "fp": 46,
+            "fn": 8,
+            "suporte_positivo": 140
+          },
+          {
+            "precisao": 0.3235294117647059,
+            "revocacao": 0.4583333333333333,
+            "f1": 0.3793103448275862,
+            "tp": 11,
+            "fp": 23,
+            "fn": 13,
+            "suporte_positivo": 24
+          }
+        ]
+      },
+      "loss_teste": 0.5252797281742096,
+      "tempo_inferencia_segundos": 154.83877111399988,
+      "tempo_treino_validacao_segundos": 1283.9121335729997,
+      "servicos_multiplos_blocos": 1,
+      "maximo_blocos": 2,
+      "previsoes_sha256": "f6a9674338502397c6430792187729b035bddffdb32ae85707ffec737f8aa05a",
+      "ajuste_no_teste": false
+    },
+    {
+      "semente": 69,
+      "estrategia": "diversidade",
+      "quantidade": 200,
+      "criterios": [
+        "termo_tecnico_sem_explicacao",
+        "sigla_sem_apresentacao_previa",
+        "inversao_ordem_direta"
+      ],
+      "limiares_validacao": [
+        0.55,
+        0.6,
+        0.1
+      ],
+      "checkpoint_sha256": "d4827c6d47117f8acc17844b29716783255f6b3f0dc315e2f6935953fb0be6e6",
+      "epoca_escolhida": 12,
+      "metricas": {
+        "macro_f1": 0.6643326349288335,
+        "por_criterio_na_ordem_config": [
+          {
+            "precisao": 0.7096774193548387,
+            "revocacao": 0.7857142857142857,
+            "f1": 0.7457627118644068,
+            "tp": 88,
+            "fp": 36,
+            "fn": 24,
+            "suporte_positivo": 112
+          },
+          {
+            "precisao": 0.7803468208092486,
+            "revocacao": 0.9642857142857143,
+            "f1": 0.8626198083067093,
+            "tp": 135,
+            "fp": 38,
+            "fn": 5,
+            "suporte_positivo": 140
+          },
+          {
+            "precisao": 0.2777777777777778,
+            "revocacao": 0.625,
+            "f1": 0.38461538461538464,
+            "tp": 15,
+            "fp": 39,
+            "fn": 9,
+            "suporte_positivo": 24
+          }
+        ]
+      },
+      "loss_teste": 0.4864763006567955,
+      "tempo_inferencia_segundos": 155.51631403600004,
+      "tempo_treino_validacao_segundos": 424.9582712240026,
+      "servicos_multiplos_blocos": 1,
+      "maximo_blocos": 2,
+      "previsoes_sha256": "79a73901a7b5d0e4b93f1d5c236feccd583177125056bb0b708936b267a93771",
+      "ajuste_no_teste": false
+    }
+  ],
+  "media_f1_por_criterio": {
+    "aleatorio": {
+      "termo_tecnico_sem_explicacao": 0.7154023239075323,
+      "sigla_sem_apresentacao_previa": 0.8342235400310136,
+      "inversao_ordem_direta": 0.31857088863691946
+    },
+    "diversidade": {
+      "termo_tecnico_sem_explicacao": 0.7495926734512199,
+      "sigla_sem_apresentacao_previa": 0.829137016574804,
+      "inversao_ordem_direta": 0.3861575473443958
+    }
+  },
+  "tempo_total_inferencia_segundos": 956.3334697869999,
+  "checkpoint_fisico_conferido_localmente": false,
+  "limitacoes": [
+    "Pesos não incluídos no ZIP; proveniência comparada com hashes declarados no retorno de treinamento.",
+    "Três pares: análise descritiva, sem conclusão de significância.",
+    "Rótulos de IA com adjudicações humanas; possível similaridade entre páginas de partições diferentes."
+  ]
+}

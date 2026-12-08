@@ -28,6 +28,8 @@ class TestPacoteColab(unittest.TestCase):
                 dados = [n for n in z.namelist() if n.endswith(".jsonl")]
                 self.assertEqual(len(dados), 7)
                 self.assertTrue(all("data/treinamento/preparado_v1/" in n for n in dados))
+                self.assertIn("scripts/treinar_colab_seguro.py", z.namelist())
+                self.assertIn("scripts/persistir_checkpoints.py", z.namelist())
                 extraido = Path(pasta) / "extraido"
                 z.extractall(extraido)
             ajuda = subprocess.run([sys.executable, "-m", "scripts.treinar_avaliador", "--help"],
@@ -45,6 +47,11 @@ class TestPacoteColab(unittest.TestCase):
             for i, celula in enumerate(codigos):
                 self.assertEqual(celula["outputs"], [])
                 compile("".join(celula["source"]), f"celula_{i}", "exec")
+            texto = "\n".join("".join(c["source"]) for c in notebook["cells"])
+            self.assertIn("25 GB livres", texto)
+            self.assertIn("scripts.treinar_colab_seguro", texto)
+            self.assertIn("RNAP_trabalho2/bertimbau_v2", texto)
+            self.assertIn("rnap_colab_v2.zip", texto)
 
     def test_exporta_parcial_com_identidade_e_sem_otimizador(self):
         with tempfile.TemporaryDirectory() as pasta:
@@ -59,6 +66,14 @@ class TestPacoteColab(unittest.TestCase):
                       "treino_servicos": 50, "validacao_servicos": 200,
                       "checkpoint_sha256": hashlib.sha256((execucao / "melhor.pt").read_bytes()).hexdigest()}
             (execucao / "concluida.json").write_text(json.dumps(resumo))
+            (execucao / "salvamento.json").write_text('{"versao_salvamento": 2}')
+            with self.assertRaisesRegex(ValueError, "ainda não confirmada"):
+                exportar(raiz, Path(pasta) / "antes_publicacao.zip", parcial=True)
+            (execucao / "publicacao.json").write_text(json.dumps({
+                "versao_salvamento": 2,
+                "arquivos_sha256": {n: hashlib.sha256((execucao / n).read_bytes()).hexdigest()
+                                    for n in (*LEVE, "melhor.pt", "salvamento.json")},
+            }))
             with self.assertRaisesRegex(ValueError, "faltam"):
                 exportar(raiz, Path(pasta) / "incompleto.zip")
             leve, modelos = Path(pasta) / "leve.zip", Path(pasta) / "modelos.zip"
@@ -67,6 +82,7 @@ class TestPacoteColab(unittest.TestCase):
             self.assertEqual(len(manifesto["faltantes"]), 5)
             with zipfile.ZipFile(leve) as z:
                 self.assertFalse(any(n.endswith(".pt") for n in z.namelist()))
+                self.assertIn("principal/semente_67/aleatorio/salvamento.json", z.namelist())
             exportar(raiz, modelos, modelos=True, parcial=True)
             with zipfile.ZipFile(modelos) as z:
                 self.assertEqual([n for n in z.namelist() if n.endswith(".pt")],

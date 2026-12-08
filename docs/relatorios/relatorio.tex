@@ -1,6 +1,8 @@
 \documentclass[conference]{IEEEtran}
 % Modelo IEEE conferência, versão de 27/06/2024.
 
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
 \usepackage[authoryear,round]{natbib}
 \setcitestyle{aysep={,},citesep={;}}
 \renewcommand{\bibsection}{\section*{Referências}}
@@ -24,7 +26,9 @@ Brasília, Brasil \\
 
 \maketitle
 
-% Resumo: redigir após a conclusão e análise dos experimentos.
+\begin{abstract}
+Este trabalho investiga se a seleção por diversidade semântica melhora a identificação de problemas de linguagem simples em definições de serviços governamentais, sob orçamento fixo de treinamento. Um corpus de 5.339 serviços foi dividido em 4.939 candidatos, 200 exemplos de validação e 200 de teste. Compararam-se sorteio uniforme e seleção de representantes de 50 grupos KMeans sobre embeddings Multilingual E5 Small. Cada subconjunto de 50 serviços foi utilizado no ajuste do BERTimbau para identificar termos técnicos sem explicação, siglas sem apresentação prévia e inversões da ordem direta. Os rótulos foram produzidos por IA com adjudicações humanas. Em três pares de execuções, a diversidade alcançou macro-F1 médio de 0,6550 no teste, contra 0,6227 do sorteio, com vantagem em duas sementes. O ganho concentrou-se em termos técnicos e inversão. A evidência é descritiva e limitada pelo número de repetições, pela anotação assistida e pela possível similaridade entre partições.
+\end{abstract}
 
 \begin{IEEEkeywords}
 linguagem simples, serviços governamentais, seleção de dados, diversidade semântica, classificação multirrótulo, processamento de linguagem natural.
@@ -39,9 +43,9 @@ O desenvolvimento de um classificador supervisionado para essa tarefa exige exem
 
 A motivação para investigar a seleção de dados também se apoia em \textit{How to train data-efficient LLMs}, apresentado na ICLR~2026. \citet{sachdeva2026} comparam estratégias orientadas à qualidade e à cobertura dos dados no pré-treinamento de modelos de linguagem. Este projeto investiga a ideia de cobertura em outro cenário: o treinamento supervisionado de um avaliador de linguagem simples em português. Para isso, utiliza agrupamento de representações semânticas e seleção de um representante por grupo, adaptando o princípio de diversidade à tarefa proposta, sem reproduzir o amostrador DENSITY do artigo.
 
-A pergunta de pesquisa é: \textit{sob um orçamento fixo de exemplos para anotação, selecionar dados por diversidade semântica melhora a identificação de problemas de linguagem simples em comparação com a seleção aleatória?} O objetivo é comparar as duas estratégias mantendo iguais o modelo neural, a quantidade de exemplos de treinamento e os procedimentos de ajuste e avaliação. O protocolo prevê 50 exemplos por estratégia em cada uma de três repetições, com conjuntos comuns de validação e teste. A comparação utiliza como métrica principal a média do F1 entre os três critérios (macro-F1), acompanhada das métricas por critério e da variação entre repetições. O orçamento é definido em número de exemplos, sem pressupor igualdade de tempo ou esforço de anotação.
+A pergunta de pesquisa é: \textit{sob um orçamento fixo de exemplos para anotação, selecionar dados por diversidade semântica melhora a identificação de problemas de linguagem simples em comparação com a seleção aleatória?} O objetivo é comparar as duas estratégias mantendo iguais o modelo neural, a quantidade de exemplos de treinamento e os procedimentos de ajuste e avaliação. O protocolo utilizou 50 exemplos por estratégia em cada uma de três repetições, com conjuntos comuns de validação e teste. A comparação utiliza como métrica principal a média do F1 entre os três critérios (macro-F1), acompanhada das métricas por critério e da variação entre repetições. O orçamento é definido em número de exemplos, sem pressupor igualdade de tempo ou esforço de anotação.
 
-A contribuição pretendida é uma avaliação controlada da utilidade da diversidade semântica para selecionar dados nessa aplicação, apoiada em um corpus de definições de serviços governamentais e em um protocolo explícito de anotação. A análise busca verificar se uma seleção voltada à cobertura favorece o desempenho do avaliador e em quais critérios eventuais diferenças se concentram, sem pressupor superioridade em relação à amostragem aleatória.
+A contribuição é uma avaliação controlada da utilidade da diversidade semântica para selecionar dados nessa aplicação, apoiada em um corpus de definições de serviços governamentais e em um protocolo explícito de anotação. A análise busca verificar se uma seleção voltada à cobertura favorece o desempenho do avaliador e em quais critérios eventuais diferenças se concentram, sem pressupor superioridade em relação à amostragem aleatória.
 
 \section{Trabalhos relacionados}
 \label{sec:trabalhos-relacionados}
@@ -49,7 +53,7 @@ A contribuição pretendida é uma avaliação controlada da utilidade da divers
 \subsection{Acessibilidade e avaliação de textos em português}
 A avaliação automática da complexidade textual em português possui antecedentes em iniciativas voltadas à inclusão digital. \citet{aluisio2010} apresentam o PorSimples, projeto que reúne recursos e ferramentas de adaptação textual para leitores com diferentes níveis de letramento. O trabalho distingue simplificação, que procura reduzir a complexidade lexical ou sintática preservando o conteúdo, e elaboração, que acrescenta explicações e torna relações mais explícitas. Essa distinção é relevante para o presente recorte: tornar um termo técnico compreensível pode exigir uma explicação, enquanto tratar uma inversão da ordem direta envolve a estrutura sintática. O projeto aqui desenvolvido se concentra na identificação dessas características, sem gerar versões reescritas dos textos.
 
-\citet{scarton2010} descrevem a adaptação de métricas do Coh-Metrix para o português brasileiro, denominada Coh-Metrix-Port. As aplicações incluem a comparação de textos jornalísticos com versões destinadas a crianças e a construção de classificadores de textos para públicos distintos. Esse trabalho fundamenta o uso de informações linguísticas para avaliar aspectos da complexidade textual. Neste artigo, a tarefa é identificar três características independentes em definições de serviços governamentais, em vez de atribuir uma classe geral de dificuldade. Portanto, seus rótulos não equivalem a níveis de letramento nem medem diretamente a compreensão dos leitores.
+\citet{scarton2010} descrevem a adaptação de métricas do Coh-Metrix para o português brasileiro, denominada Coh-Metrix-Port. As aplicações incluem a comparação de textos jornalísticos com versões destinadas a crianças e a construção de classificadores de textos para públicos distintos. Esse trabalho fundamenta o uso de informações linguísticas para avaliar aspectos da complexidade textual. Neste artigo, a tarefa é identificar três características distintas, anotadas separadamente, em definições de serviços governamentais, em vez de atribuir uma classe geral de dificuldade. Portanto, seus rótulos não equivalem a níveis de letramento nem medem diretamente a compreensão dos leitores.
 
 \subsection{Seleção eficiente de dados por qualidade e cobertura}
 \citet{sachdeva2026}, em \textit{How to train data-efficient LLMs}, investigam como a curadoria de dados afeta a relação entre desempenho e recursos de treinamento. O estudo compara 22 estratégias no pré-treinamento de modelos T5 e distingue dois objetivos: priorizar exemplos de alta qualidade e ampliar a cobertura do conjunto de dados. Para o primeiro, propõe o ASK-LLM, que utiliza um modelo de linguagem auxiliar para avaliar a utilidade de cada texto. Para o segundo, apresenta o DENSITY, que estima densidades no espaço de representações e utiliza amostragem inversamente proporcional a elas para favorecer a diversidade.
@@ -64,17 +68,17 @@ O presente trabalho utiliza esse estudo como motivação para investigar cobertu
 \citet{souza2020} apresentam o BERTimbau, com variantes BERT-Base e BERT-Large pré-treinadas em português brasileiro no corpus brWaC. Os autores avaliam os modelos em similaridade textual, inferência textual e reconhecimento de entidades nomeadas. Esses resultados motivam seu uso como ponto de partida para o classificador deste projeto; seu desempenho nos critérios específicos de linguagem simples depende da avaliação proposta.
 
 \subsection{Posicionamento do estudo}
-Os trabalhos discutidos fornecem fundamentos complementares: PorSimples e Coh-Metrix-Port tratam de acessibilidade e complexidade textual; \citet{sachdeva2026} investigam a eficiência da seleção de dados; E5 e BERTimbau oferecem representações e parâmetros pré-treinados para as etapas do experimento. A contribuição pretendida é avaliar se a seleção por diversidade semântica favorece a identificação dos fenômenos linguísticos nessa aplicação, com critérios explícitos e orçamento reduzido de exemplos.
+Os trabalhos discutidos fornecem fundamentos complementares: PorSimples e Coh-Metrix-Port tratam de acessibilidade e complexidade textual; \citet{sachdeva2026} investigam a eficiência da seleção de dados; E5 e BERTimbau oferecem representações e parâmetros pré-treinados para as etapas do experimento. A contribuição é avaliar se a seleção por diversidade semântica favorece a identificação dos fenômenos linguísticos nessa aplicação, com critérios explícitos e orçamento reduzido de exemplos.
 
 \section{Metodologia}
 \label{sec:metodologia}
 
 \subsection{Hipótese e proposta de inovação}
-A hipótese é que selecionar 50 exemplos por diversidade semântica produza maior macro-F1 na identificação dos três critérios do que selecionar a mesma quantidade aleatoriamente. Espera-se que representantes de diferentes regiões do espaço semântico forneçam contextos mais variados ao classificador. Entretanto, diversidade temática pode não corresponder à diversidade dos fenômenos anotados; essa relação será examinada pelas métricas por critério e pela composição dos subconjuntos.
+A hipótese é que selecionar 50 exemplos por diversidade semântica produza maior macro-F1 na identificação dos três critérios do que selecionar a mesma quantidade aleatoriamente. Espera-se que representantes de diferentes regiões do espaço semântico forneçam contextos mais variados ao classificador. Entretanto, diversidade temática pode não corresponder à diversidade dos fenômenos anotados; essa relação é examinada pelas métricas por critério e pela composição dos subconjuntos.
 
-A proposta de inovação é adaptar a ideia de cobertura investigada por \citet{sachdeva2026} ao ajuste supervisionado de um avaliador de linguagem simples em serviços governamentais brasileiros. O trabalho de referência estuda curadoria no pré-treinamento e propõe o amostrador DENSITY; aqui, a cobertura é aproximada por representantes de grupos KMeans, sob orçamento reduzido de exemplos. Trata-se de uma adaptação experimental e de aplicação, cuja utilidade será examinada sem pressupor ganho ou ineditismo algorítmico.
+A proposta de inovação é adaptar a ideia de cobertura investigada por \citet{sachdeva2026} ao ajuste supervisionado de um avaliador de linguagem simples em serviços governamentais brasileiros. O trabalho de referência estuda curadoria no pré-treinamento e propõe o amostrador DENSITY; aqui, a cobertura é aproximada por representantes de grupos KMeans, sob orçamento reduzido de exemplos. Trata-se de uma adaptação experimental e de aplicação, cuja utilidade é examinada sem pressupor ganho ou ineditismo algorítmico.
 
-Serão comparados três pares de modelos, com sementes 67, 42 e 69. Dentro de cada par, serão mantidos iguais o orçamento, a arquitetura, o checkpoint inicial, a semente de treinamento, os hiperparâmetros e as regras de validação. Somente os exemplos selecionados para treinamento diferem entre as condições. Validação e teste são comuns a todas as execuções.
+Foram comparados três pares de modelos, com sementes 67, 42 e 69. Dentro de cada par, foram mantidos iguais o orçamento, a arquitetura, o checkpoint inicial, a semente de treinamento, os hiperparâmetros e as regras de validação. Somente os exemplos selecionados para treinamento diferem entre as condições. Validação e teste são comuns a todas as execuções.
 
 \subsection{Técnicas de base}
 O método combina representações semânticas, agrupamento e transferência de aprendizado. O Multilingual E5 Small \citep{wang2024}, com pesos fixos, fornece embeddings para a seleção. O KMeans agrupa esses vetores minimizando a soma das distâncias quadradas aos centros; um representante por grupo aproxima a cobertura do conjunto de candidatos. A seleção aleatória sem reposição constitui a referência. Para aprender os rótulos, utiliza-se o BERTimbau Base \citep{souza2020}, ajustando o encoder e uma camada de classificação multirrótulo. As representações do E5 orientam a escolha dos dados e não são entradas do classificador.
@@ -86,7 +90,7 @@ Antes da divisão, foi explorado um agrupamento por similaridade textual com TF-
 
 Na divisão adotada, os registros foram ordenados por identificador e embaralhados com \texttt{random.Random(42).shuffle}: os primeiros 200 formaram a validação, os 200 seguintes o teste e os 4.939 restantes o conjunto de candidatos. Cada página pertence a uma única partição, sem estratificação por órgão ou rótulo. Como o agrupamento por similaridade textual não foi utilizado na divisão final, conteúdos quase duplicados podem ocorrer em partições diferentes e superestimar o desempenho.
 
-O manual define três rótulos binários independentes, considerando um cidadão adulto sem formação especializada no assunto:
+O manual define três rótulos binários não exclusivos, considerando um cidadão adulto sem formação especializada no assunto:
 \begin{enumerate}
 \item \textbf{Termo técnico sem explicação:} expressão especializada necessária para entender o serviço, sem esclarecimento acessível na entrada.
 \item \textbf{Sigla sem apresentação prévia:} sigla sem nome completo antes ou junto de sua primeira ocorrência, considerando a leitura do título antes da definição.
@@ -96,7 +100,7 @@ Uma ocorrência suficiente determina o valor 1; o valor 0 indica ausência da ca
 
 Foi utilizado o GPT-6.1 Sol, com esforço de raciocínio médio, no auxílio ao protocolo e à anotação. O piloto reuniu 20 candidatos sorteados com semente 42; o autor anotou parcelas de dez e, posteriormente, cinco exemplos, com revisão assistida por IA e preservação das respostas originais. Após discussão e aceitação das regras, o manual 0.2 foi congelado em 7 de dezembro de 2026. As anotações históricas do piloto não foram copiadas para as rodadas principais, e seus documentos não integram o teste.
 
-Os rótulos dos 241 serviços únicos selecionados para treinamento e dos 400 serviços de validação e teste foram produzidos pela IA. O autor resolveu oito pendências de treinamento e oito na rodada conjunta de validação e teste, com registro separado das intervenções. Os exemplos de treinamento foram apresentados sem identificação da estratégia, e a anotação não consultou previsões do classificador. O procedimento não constitui avaliação humana independente: as respostas de uma única pessoa, seguidas de revisão assistida, não permitem estimar concordância entre anotadores humanos; tampouco foi confirmada a ausência de consulta a respostas anteriores. As métricas serão interpretadas em relação a esses rótulos; os tempos humanos disponíveis não medem o custo integral de anotação e revisão.
+Os rótulos dos 241 serviços únicos selecionados para treinamento e dos 400 serviços de validação e teste foram produzidos pela IA. O autor resolveu oito pendências de treinamento e oito na rodada conjunta de validação e teste, com registro separado das intervenções. Os exemplos de treinamento foram apresentados sem identificação da estratégia, e a anotação não consultou previsões do classificador. O procedimento não constitui avaliação humana independente: as respostas de uma única pessoa, seguidas de revisão assistida, não permitem estimar concordância entre anotadores humanos; tampouco foi confirmada a ausência de consulta a respostas anteriores. As métricas são interpretadas em relação a esses rótulos; os tempos humanos disponíveis não medem o custo integral de anotação e revisão.
 
 \subsection{Estratégias de seleção}
 \label{sec:selecao}
@@ -104,7 +108,7 @@ As seleções utilizaram exclusivamente os 4.939 candidatos, ordenados por ident
 
 \textbf{Aleatória:} sorteio uniforme sem reposição com \texttt{random.Random(s).sample}, permitindo sobreposição entre repetições, mas não dentro de um subconjunto.
 
-\textbf{Diversidade semântica:} embeddings do Multilingual E5 Small, de 384 dimensões, foram calculados uma única vez em CPU e reutilizados nas três repetições. A entrada recebeu o prefixo \texttt{query:}, seguido do título, dois saltos de linha e definição. Os pesos foram mantidos fixos na revisão registrada no repositório. Textos acima de 512 tokens, incluindo prefixo e especiais, foram divididos em blocos contíguos sem sobreposição ou descarte; cada bloco recebeu o prefixo, com título apenas no início da entrada. Foram processados 5.063 blocos, pois 124 candidatos exigiram dois. Seus vetores foram normalizados por L2, agregados pela média ponderada pelo número de tokens de conteúdo, excluindo prefixo e especiais, e normalizados novamente.
+\textbf{Diversidade semântica:} embeddings do Multilingual E5 Small, de 384 dimensões, foram calculados uma única vez em CPU e reutilizados nas três repetições. A entrada recebeu o prefixo \texttt{query:}, seguido do título, dois saltos de linha e definição. Os pesos foram mantidos fixos na revisão registrada no repositório. Textos acima de 512 tokens, incluindo prefixo e especiais, foram divididos em blocos contíguos sem sobreposição ou descarte; cada bloco recebeu o prefixo, com título apenas no início da entrada. Foram processados 5.063 blocos, pois 124 candidatos exigiram dois. O vetor de cada bloco foi obtido pela média dos estados da última camada dos tokens válidos, incluindo prefixo e especiais e excluindo padding. Os vetores foram normalizados por L2, agregados pela média ponderada pelo número de tokens de conteúdo, excluindo prefixo e especiais desse peso, e normalizados novamente.
 
 Aplicou-se KMeans aos vetores finais, com 50 grupos, inicialização \texttt{k-means++}, dez inicializações, algoritmo de Lloyd, até 300 iterações, tolerância $10^{-4}$ e uma thread. Em cada grupo, foi escolhido o membro mais próximo do centro por distância euclidiana quadrada, com desempate pelo menor identificador. Isso atribui um representante a cada grupo independentemente de seu tamanho, sem garantir equilíbrio de rótulos. O procedimento não reproduz a estimativa de densidade ou a amostragem do DENSITY.
 
@@ -120,7 +124,7 @@ Se $\mathbf{c}_{ij}$ representa o estado da última camada do encoder na posiç�
 {\sum_{j=1}^{m_i}n_{ij}},
 \label{eq:agregacao-bertimbau}
 \end{equation}
-em que $n_{ij}$ é o número de tokens de conteúdo e $m_i$ a quantidade de blocos. Não se utiliza o pooler original nem normalização L2. Após a média, aplicam-se dropout de 0,1 e uma camada linear com três logits. A função sigmoid converte cada logit em um escore independente, permitindo rótulos simultâneos. A perda é a entropia cruzada binária sobre logits, sem pesos por classe ou critério, calculada por serviço e agregada pela média sobre serviços e critérios. Encoder e classificador são ajustados conjuntamente, com gradientes através da agregação.
+em que $n_{ij}$ é o número de tokens de conteúdo e $m_i$ a quantidade de blocos. Não se utiliza o pooler original nem normalização L2. Após a média, aplicam-se dropout de 0,1 e uma camada linear com três logits. A função sigmoid é aplicada separadamente a cada logit, permitindo rótulos simultâneos, sem pressupor independência estatística entre os fenômenos. A perda é a entropia cruzada binária sobre logits, sem pesos por classe ou critério, calculada por serviço e agregada pela média sobre serviços e critérios. Encoder e classificador são ajustados conjuntamente, com gradientes através da agregação.
 
 O procedimento preserva o conteúdo dos textos longos, mas não permite atenção entre blocos e pode separar evidências relacionadas. A auditoria de treinamento e validação encontrou no máximo dois blocos por entrada; o teste não foi consultado nessa etapa. Essa aproximação é comum às duas estratégias.
 
@@ -153,18 +157,100 @@ Os treinamentos foram configurados para GPU no Colab. Cada execução começa do
 \subsection{Validação e avaliação}
 A cada época, calcula-se a perda média na validação, com dropout desativado e sem gradientes. O checkpoint é atualizado somente se a perda diminuir mais que $10^{-4}$ em relação ao melhor valor aceito; empates preservam os pesos anteriores. O treinamento termina após quatro épocas consecutivas sem melhora aceita ou ao atingir 20 épocas. O macro-F1 com limiar 0,5 é acompanhado, mas não escolhe os pesos.
 
-Após recarregar o checkpoint escolhido, ajusta-se um limiar por critério na grade de 0,10 a 0,90, com passo 0,05, maximizando o F1 na validação. Empates favorecem o limiar mais próximo de 0,5 e depois o maior; se faltar uma classe, mantém-se 0,5. A predição é positiva para escore maior ou igual ao limiar. Não há nova escolha de época após o ajuste. O teste não integra o pacote de treinamento e não participa dessas decisões; as métricas de validação não serão tratadas como estimativas independentes de desempenho.
+Após recarregar o checkpoint escolhido, ajusta-se um limiar por critério na grade de 0,10 a 0,90, com passo 0,05, maximizando o F1 na validação. Empates favorecem o limiar mais próximo de 0,5 e depois o maior; se faltar uma classe, mantém-se 0,5. A predição é positiva para escore maior ou igual ao limiar. Não há nova escolha de época após o ajuste. O teste não integra o pacote de treinamento e não participa dessas decisões; as métricas de validação não são tratadas como estimativas independentes de desempenho.
 
-Após a conclusão das execuções, os seis modelos serão avaliados nos mesmos 200 serviços de teste, com pesos e limiares fixados. Serão apresentados precisão, revocação, F1 e suporte positivo por critério. A presença da característica é a classe positiva, e divisões por zero recebem valor zero. A métrica principal é $\operatorname{macroF1}=\frac{1}{3}\sum_{c=1}^{3}F1_c$. Para cada semente, calcula-se
+Os seis modelos foram avaliados nos mesmos 200 serviços de teste, com pesos e limiares fixados. São apresentados precisão, revocação, F1 e suporte positivo por critério. A presença da característica é a classe positiva, e divisões por zero recebem valor zero. A métrica principal é $\operatorname{macroF1}=\frac{1}{3}\sum_{c=1}^{3}F1_c$. Para cada semente, calcula-se
 \begin{equation}
 \Delta_s=\operatorname{macroF1}_{\mathrm{div},s}
 -\operatorname{macroF1}_{\mathrm{aleat},s}.
 \label{eq:diferenca-estrategias}
 \end{equation}
-Serão relatados os valores individuais, a média e o desvio padrão amostral dos escores e das diferenças pareadas. Uma média positiva será evidência descritiva favorável à hipótese no cenário estudado, examinada junto à consistência entre sementes e aos resultados por critério. As sementes variam simultaneamente seleção e treinamento, de modo que a dispersão reúne essas duas fontes de variação. As repetições compartilham o teste e não representam três amostras independentes da população de serviços. A análise incluirá composição dos subconjuntos, sobreposições e custos registrados, sem inferir economia de esforço humano apenas do número de exemplos.
+São relatados os valores individuais, a média e o desvio padrão amostral dos escores e das diferenças pareadas. Uma média positiva constitui evidência descritiva favorável à hipótese no cenário estudado, examinada junto à consistência entre sementes e aos resultados por critério. As sementes variam simultaneamente seleção e treinamento, de modo que a dispersão reúne essas duas fontes de variação. As repetições compartilham o teste e não representam três amostras independentes da população de serviços. A análise inclui composição dos subconjuntos, sobreposições e custos registrados, sem inferir economia de esforço humano apenas do número de exemplos.
 
 \subsection{Disponibilidade e reprodutibilidade}
-O GitHub pessoal do autor é \url{https://github.com/GRochaC}. O projeto está organizado no repositório \url{https://github.com/GRochaC/ProjetoFinalRNAP_UnB2026}. Código, manual, configurações e registros das etapas permitem examinar o procedimento; revisões dos modelos, sementes, versões de bibliotecas e hashes identificam as entradas utilizadas. O detalhamento do auxílio de IA também será apresentado no relatório separado exigido pelo projeto. As épocas executadas, os tempos e as métricas finais serão incorporados à seção de experimentos após a conclusão das execuções.
+O GitHub pessoal do autor é \url{https://github.com/GRochaC}. O projeto está organizado no repositório \url{https://github.com/GRochaC/ProjetoFinalRNAP_UnB2026}. Código, manual, configurações e registros das etapas permitem examinar o procedimento; revisões dos modelos, sementes, versões de bibliotecas e hashes identificam as entradas utilizadas. O auxílio de IA é detalhado no relatório separado exigido pelo projeto. As épocas executadas, os tempos e as métricas finais são apresentados a seguir.
+
+\section{Experimentos e análise dos resultados}
+\label{sec:experimentos}
+
+\subsection{Execução e composição dos subconjuntos}
+Foram concluídos os seis treinamentos, com 50 serviços por execução, validação comum de 200 serviços e teste comum de outros 200. O treinamento ocorreu no Google Colab, em GPU Tesla T4, com CUDA 13.0 e Python 3.13.16. A avaliação final foi executada em CPU, após o limite de uso de GPU do Colab, com os checkpoints e limiares já definidos. Não houve novos ajustes de pesos, limiares ou rótulos a partir do teste.
+
+Na ordem das sementes 67, 42 e 69, os treinamentos aleatórios executaram 15, 12 e 11 épocas e selecionaram os checkpoints das épocas 11, 8 e 7. Para diversidade, foram executadas 12, 12 e 16 épocas, com escolha das épocas 8, 8 e 12. Todas as execuções terminaram por parada antecipada. A última execução por diversidade foi retomada em disco local após falha de salvamento no Drive; o histórico final contém as épocas 1 a 16. O macro-F1 médio de validação, após ajuste dos limiares, foi 0,6887 para aleatório e 0,6965 para diversidade. Esses valores descrevem a etapa de seleção e ajuste, sem substituir o teste final.
+
+Os retornos foram conferidos localmente por integridade dos arquivos, hashes declarados, correspondência dos IDs e rótulos e recálculo das métricas a partir das previsões. No teste, foram verificadas 1.200 previsões, correspondentes a seis avaliações dos mesmos 200 serviços. Os pesos físicos permaneceram no Drive; sua proveniência foi comparada pelos hashes registrados, sem nova conferência física local dos checkpoints. Apenas um serviço de teste exigiu dois blocos de entrada; os demais couberam em um bloco.
+
+A sobreposição entre as estratégias dentro de cada par foi de um serviço na semente 67 e zero nas demais. As 300 posições de treinamento corresponderam a 241 serviços únicos. Nos subconjuntos aleatórios, as contagens positivas variaram de 27 a 33 para termos técnicos, de 32 a 38 para siglas e de 5 a 12 para inversão. Nos subconjuntos por diversidade, os intervalos foram de 28 a 32, de 36 a 42 e de 8 a 9, respectivamente. Portanto, a cobertura semântica não assegurou maior quantidade de exemplos positivos de cada fenômeno.
+
+\subsection{Comparação principal no teste}
+A Tabela~\ref{tab:teste-pares} apresenta o macro-F1 por semente e a diferença pareada. A diversidade alcançou média de 0,6550, contra 0,6227 do sorteio, com ganho médio de 0,0322, equivalente a 3,22 pontos percentuais. Houve vantagem em duas das três sementes. A semente 42 concentrou a maior diferença, reunindo o melhor resultado da diversidade e o pior do aleatório; na semente 67, a diversidade perdeu 2,33 pontos percentuais.
+
+\begin{table}[t]
+\caption{Macro-F1 no teste por semente. $\Delta$: diversidade menos aleatório. DP: desvio padrão amostral entre três sementes.}
+\label{tab:teste-pares}
+\centering
+\small
+\begin{tabular}{lrrr}
+\hline
+Semente & Aleatório & Diversidade & $\Delta$ \\
+\hline
+67 & 0,6470 & 0,6237 & $-0,0233$ \\
+42 & 0,5779 & 0,6768 & $+0,0989$ \\
+69 & 0,6433 & 0,6643 & $+0,0211$ \\
+\hline
+Média & 0,6227 & 0,6550 & $+0,0322$ \\
+DP & 0,0389 & 0,0277 & 0,0618 \\
+\hline
+\end{tabular}
+\end{table}
+
+O desvio padrão das diferenças pareadas foi 0,0618, superior à diferença média. Embora a diversidade tenha apresentado menor dispersão de macro-F1 entre as três execuções, esse número de repetições não sustenta uma afirmação geral de maior estabilidade. Os resultados oferecem evidência descritiva favorável à hipótese neste cenário, com variação relevante entre sementes, sem inferência de significância estatística.
+
+\subsection{Resultados por critério e análise de erros}
+A Tabela~\ref{tab:teste-criterios} resume precisão, revocação e F1, calculados em cada execução e depois resumidos pela média aritmética entre as três sementes. O F1 médio aumentou 0,0342 para termos técnicos e 0,0676 para inversão, mas diminuiu 0,0051 para siglas. Em termos técnicos, a diversidade apresentou maior precisão e menor revocação; em inversão, ambas aumentaram. A inversão permaneceu o critério de menor F1 nas duas estratégias.
+
+\begin{table}[t]
+\caption{Médias das métricas por critério no teste. A: aleatório; D: diversidade; P: precisão; R: revocação. F1 é a média dos F1 individuais, não a média harmônica das médias de P e R. Suportes positivos comuns: termos técnicos, 112; siglas, 140; inversão, 24, em 200 serviços.}
+\label{tab:teste-criterios}
+\centering
+\small
+\begin{tabular}{llrrr}
+\hline
+Critério & Estratégia & P & R & F1 \\
+\hline
+Termos técnicos & A & 0,6065 & 0,8929 & 0,7154 \\
+                & D & 0,7303 & 0,7708 & 0,7496 \\
+Siglas          & A & 0,7422 & 0,9524 & 0,8342 \\
+                & D & 0,7326 & 0,9571 & 0,8291 \\
+Inversão        & A & 0,3136 & 0,3333 & 0,3186 \\
+                & D & 0,3429 & 0,4861 & 0,3862 \\
+\hline
+\end{tabular}
+\end{table}
+
+A prevalência positiva foi de 56\% para termos técnicos, 70\% para siglas e 12\% para inversão. Como referência, prever sempre a classe positiva produziria F1 de 0,7179, 0,8235 e 0,2143, respectivamente. Assim, o F1 elevado em siglas deve ser interpretado junto à distribuição das classes. Na execução diversidade/42, todos os 200 serviços foram classificados como positivos para sigla, resultando em 140 verdadeiros positivos e 60 falsos positivos. Seu macro-F1 superior não implica boa discriminação de todos os critérios.
+
+Os exemplos discutidos pelo autor com auxílio de IA ilustram dificuldades em relação às anotações de referência, sem constituir amostra aleatória de erros. Em diversidade/42, o serviço de ID 2958 foi falso negativo para termo técnico, embora a anotação identificasse ``Alvará Judicial'' sem explicação. No ID 3915, houve falso positivo para sigla apesar da apresentação ``Carteira de Matrícula Consular (CMC)''; esse erro também integra a tendência da execução de prever siglas em todas as entradas.
+
+Em diversidade/69, o ID 43 foi verdadeiro positivo para inversão e contém ``é requerido um endosso específico'', com sujeito posposto. Já o ID 1679 foi falso negativo nesse critério, apesar de conter ``podem ser utilizados exames complementares'', também com sujeito posposto. As decisões são por serviço e não localizam a expressão responsável pelo escore; esses casos não isolam a causa dos acertos ou erros. A menor frequência da inversão e ambiguidades de anotação são hipóteses a investigar, sem efeito quantificado por este experimento.
+
+A composição dos subconjuntos tampouco explica sozinha o ganho: na semente 42, a diversidade obteve maior F1 em inversão com nove positivos de treinamento, contra onze do aleatório. Não foi medida a cobertura efetiva de assuntos, órgãos ou construções sintáticas. Portanto, não se atribui causalmente a diferença de desempenho à maior variedade desses elementos.
+
+\subsection{Custos e limites da interpretação}
+A geração dos embeddings dos 4.939 candidatos em CPU levou 314,06 segundos, incluindo preparação e carregamento, e os vetores foram reutilizados nas três seleções. Com os vetores prontos, cada agrupamento e escolha de representantes levou entre 2,24 e 2,29 segundos; cada sorteio levou menos de 0,0001 segundo. O script das três seleções pareadas registrou 6,93 segundos, sem incluir a geração dos embeddings. A diversidade, portanto, acrescentou custo de representação e agrupamento.
+
+A soma dos tempos registrados de treinamento e validação foi de 4.862,18 segundos para aleatório e 6.061,57 segundos para diversidade. Esses registros incluem validação e salvamentos, com diferenças de I/O e recuperação local, e não medem apenas cálculo nem toda a duração das sessões. Não permitem atribuir a diferença de tempo à estratégia de seleção. Os seis loops de inferência no teste em CPU somaram 956,33 segundos, excluindo carregamento, tokenização, auditoria e exportação.
+
+O orçamento foi igualado em número de serviços, sem igualar tokens ou esforço de leitura. Não foi medido o custo humano integral de anotação e revisão, e apenas um tamanho de treinamento foi estudado; logo, o ganho observado não demonstra economia de anotações. Além das três repetições e do teste comum reduzido, a interpretação é limitada pelos rótulos produzidos por IA com adjudicações humanas, sem referência humana independente, e pela possível presença de páginas semelhantes em partições diferentes. As métricas expressam concordância com esse protocolo de anotação e não demonstram diretamente melhora da compreensão dos cidadãos.
+
+\section{Conclusões}
+O objetivo de comparar a seleção aleatória com a seleção por diversidade semântica, sob orçamento fixo de 50 serviços de treinamento, foi atingido por meio de três pares de ajustes do BERTimbau e avaliação em um teste comum de 200 serviços. A contribuição foi adaptar a ideia de cobertura de dados à identificação de três problemas de linguagem simples em definições de serviços governamentais brasileiros, utilizando embeddings e representantes de grupos KMeans, com protocolo e registros disponibilizados no repositório do projeto.
+
+A diversidade alcançou macro-F1 médio de 0,6550, frente a 0,6227 da seleção aleatória, uma diferença de 3,22 pontos percentuais, com vantagem em duas das três sementes. O ganho médio ocorreu em termos técnicos sem explicação e inversão da ordem direta, enquanto siglas sem apresentação prévia tiveram pequena queda. Assim, a hipótese recebeu apoio descritivo no cenário estudado, mas a variação entre execuções e o desempenho desigual entre critérios impedem afirmar superioridade geral da estratégia. A inversão permaneceu a principal dificuldade, e os resultados de siglas mostraram a necessidade de examinar as métricas junto à prevalência das classes e aos padrões de predição.
+
+O alcance dessa evidência é limitado pelo pequeno número de repetições, pelo uso de um único orçamento, pelos rótulos produzidos por IA com adjudicações humanas e pela possibilidade de textos semelhantes em partições distintas. O estudo também não mediu economia de esforço humano nem compreensão dos cidadãos. Portanto, os resultados sustentam a investigação da seleção por diversidade como alternativa para este avaliador, sem demonstrar que o ganho decorra de maior cobertura de fenômenos linguísticos ou que se mantenha em outros contextos.
+
+Como continuidade, propõe-se construir uma referência com anotação humana independente, ampliar as sementes e os tamanhos de treinamento e avaliar partições que controlem a similaridade entre páginas. Separar a variação da seleção daquela do treinamento e medir a cobertura linguística dos subconjuntos permitirá investigar a origem dos ganhos. Essas extensões também deverão registrar o esforço de anotação e revisão, para avaliar a relação entre desempenho e custo de maneira mais completa.
 
 \begingroup
 \raggedright
@@ -190,5 +276,41 @@ WANG, Liang; YANG, Nan; HUANG, Xiaolong; YANG, Linjun; MAJUMDER, Rangan; WEI, Fu
 
 \end{thebibliography}
 \endgroup
+
+\onecolumn
+\section*{Declaração de uso de inteligência artificial generativa}
+\begin{center}
+\textit{Em conformidade com a Portaria CNPq nº 2.664/2026 e a Portaria CNPq nº 3.004/2026}
+\end{center}
+
+Para fins de transparência e observância às diretrizes de integridade na atividade científica, declaro que ferramentas de inteligência artificial generativa foram utilizadas na elaboração deste trabalho, conforme detalhado abaixo.
+
+\begin{itemize}
+\item \textbf{Ferramentas e versões:} Codex, da OpenAI, com o modelo GPT-6.1 Sol e esforço de raciocínio médio; recurso de IA da Busca Google, identificado pelo autor como Google Overview, com modelo e versão não informados.
+\item \textbf{Etapas e finalidades do Codex:} apoio à escolha e delimitação do tema a partir de artigos e do contexto do TG1; síntese de literatura e elaboração do pipeline; geração e depuração de código para coleta, preparação, divisão e seleção de dados; elaboração do manual e produção dos rótulos de treinamento, validação e teste, com adjudicações humanas documentadas; preparação dos experimentos, configurações e notebook do Colab; diagnóstico e recuperação de falha de salvamento; conferência automatizada dos retornos e recálculo das métricas; apoio à análise de erros, custos e limitações; redação e revisão das seções do artigo e do relatório de auxílio de IA, organização das referências, tabelas, formatação e compilação em LaTeX.
+\item \textbf{Etapas e finalidades da IA da Busca Google:} consultas pontuais durante o desenvolvimento para esclarecer dúvidas rápidas ou auxiliar na confirmação de informações. Seu uso foi complementar ao Codex e não substituiu a conferência das fontes e a revisão final pelo autor.
+\end{itemize}
+
+Os métodos de representação e predição do experimento também estão declarados na metodologia: Multilingual E5 Small para embeddings, KMeans para agrupamento e seleção e BERTimbau Base com camada multirrótulo para classificação. Esses métodos são distintos das ferramentas generativas utilizadas como auxílio. O processo iterativo é detalhado no relatório de auxílio de inteligência artificial que acompanha este artigo.
+
+\subsection*{Termo de responsabilidade e integridade}
+Declaro ainda que:
+\begin{enumerate}
+\item Nenhum sistema ou ferramenta de IA figura como autor ou coautor desta obra.
+\item Todo o conteúdo gerado ou sugerido pelas ferramentas listadas passou por rigorosa revisão, verificação factual, checagem de referências bibliográficas e validação científica integral sob responsabilidade humana.
+\item Nenhum dado sigiloso, pessoal (protegido pela LGPD), inédito de terceiros ou material submetido à avaliação por pares foi inserido em plataformas de IA generativa.
+\item Assumo total responsabilidade ética, técnica e legal pela originalidade, precisão e integridade de todas as informações apresentadas neste trabalho.
+\end{enumerate}
+
+\vspace{0.5cm}
+\noindent Brasília, \rule{2.5cm}{0.4pt} (data da assinatura).
+
+\vspace{1cm}
+\begin{center}
+\rule{8cm}{0.4pt}\\
+Guilherme da Rocha Cunha\\
+Universidade de Brasília --- Departamento de Ciência da Computação\\
+Autor do trabalho
+\end{center}
 
 \end{document}

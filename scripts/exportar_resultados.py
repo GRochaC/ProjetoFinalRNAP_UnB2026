@@ -29,7 +29,20 @@ def exportar(resultados, saida, modelos=False, parcial=False):
             checkpoint = pasta / "melhor.pt"
             if not checkpoint.exists() or hashlib.sha256(checkpoint.read_bytes()).hexdigest() != resumo["checkpoint_sha256"]:
                 raise ValueError(f"Checkpoint ausente ou alterado: {nome}")
-            for arquivo in LEVE + (("melhor.pt",) if modelos else ()):
+            opcionais = ("salvamento.json",) if (pasta / "salvamento.json").is_file() else ()
+            if opcionais:
+                marcador = pasta / "publicacao.json"
+                if not marcador.is_file():
+                    raise ValueError(f"Publicação v2 ainda não confirmada: {nome}")
+                publicacao = json.loads(marcador.read_text(encoding="utf-8"))
+                exigidos = set(LEVE) | {"melhor.pt", "salvamento.json"}
+                if publicacao["versao_salvamento"] != 2 or set(publicacao["arquivos_sha256"]) != exigidos:
+                    raise ValueError(f"Manifesto de publicação v2 inválido: {nome}")
+                for arquivo, digest in publicacao["arquivos_sha256"].items():
+                    with (pasta / arquivo).open("rb") as fonte:
+                        if hashlib.file_digest(fonte, "sha256").hexdigest() != digest:
+                            raise ValueError(f"Arquivo publicado divergente: {nome}/{arquivo}")
+            for arquivo in LEVE + opcionais + (("melhor.pt",) if modelos else ()):
                 caminho = pasta / arquivo
                 if not caminho.is_file():
                     raise FileNotFoundError(caminho)

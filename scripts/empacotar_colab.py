@@ -15,6 +15,7 @@ def empacotar(saida, raiz=RAIZ_PROJETO):
         "scripts/__init__.py", "scripts/config.py", "scripts/preparar_treinamento.py",
         "scripts/verificar_anotacoes_treinamento.py", "scripts/auditar_tokenizacao.py",
         "scripts/treinar_avaliador.py", "scripts/exportar_resultados.py",
+        "scripts/persistir_checkpoints.py", "scripts/treinar_colab_seguro.py",
         "configs/bertimbau_base_v1.json", "configs/treinamento_colab_v1.json",
         "requirements-colab.txt",
     ]
@@ -44,6 +45,6 @@ def empacotar(saida, raiz=RAIZ_PROJETO):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--saida", type=Path, default=RAIZ_PROJETO / "dist/rnap_colab_v1.zip")
+    parser.add_argument("--saida", type=Path, default=RAIZ_PROJETO / "dist/rnap_colab_v2.zip")
     args = parser.parse_args()
     print(json.dumps(empacotar(args.saida), indent=2))
